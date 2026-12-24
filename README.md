@@ -35,4 +35,8 @@ GitHub Pages 使用 `main` 分支的根目錄發布；`.nojekyll` 讓靜態檔�
 
 本專案為 Minecraft 社群工具，與 Mojang 或 Microsoft 無關。
 
-盔甲、紋樣與調色盤採用上述版本的原版材質檔；3D 預覽使用網頁的固定姿勢及光照，與遊戲內環境、光影模組或資源包的最終畫面可能不同。
+盔甲、紋樣與調色盤採用上述版本的原版材質檔。展示採用 Java 版盔甲座預設的手臂與腿部角度，盔甲依各部位的關節轉動，空盔甲座保留原版隱藏木製手臂的樣式。
+
+模型使用中性雙向光，以及原版實體的 0.4 環境光、0.6 漫射光明暗公式，保留像素材質，減少舞台色光與過曝。這是明亮日間的固定展示近似，不會模擬遊戲內時間、天氣、光影模組或資源包。
+
+姿勢與光照參考：[ArmorStand 預設姿勢](https://mc-packet-reference.netlify.app/26.x/source/net/minecraft/world/entity/decoration/armorstand/)、[原版光照公式](https://github.com/misode/mcmeta/blob/26.4.1-assets/assets/minecraft/shaders/include/light.glsl)。
