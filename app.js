@@ -69,6 +69,7 @@ const storageKey = 'astral-forge.order.v2';
 const legacyStorageKey = 'astral-forge.recipe.v1';
 const $ = (id) => document.getElementById(id);
 const dialog = $('dialog');
+const orderDialog = $('builder');
 let selectedCollection = 'vanilla';
 let toastTimer;
 let conflictFeedback;
@@ -107,12 +108,13 @@ function newItem(item) {
 }
 
 function readDraft() {
-  const draft = { name: '', items: [], activeId: null, previewIds: {} };
+  const draft = { name: '', items: [], activeId: null, previewIds: {}, hiddenArmorParts: [] };
   try {
     const raw = localStorage.getItem(storageKey);
     const saved = JSON.parse(raw || localStorage.getItem(legacyStorageKey) || 'null');
     if (!saved || typeof saved !== 'object') return draft;
     if (typeof saved.name === 'string') draft.name = saved.name.slice(0, 60);
+    draft.hiddenArmorParts = armorTrims.armorParts.filter((part) => Array.isArray(saved.hiddenArmorParts) && saved.hiddenArmorParts.includes(part));
     const savedItems = raw ? saved.items : [saved];
     if (!Array.isArray(savedItems)) return draft;
     for (const value of savedItems) {
@@ -363,14 +365,14 @@ function selectedSections(item) {
 
 function renderBuilder() {
   const container = $('order-items');
-  const scrollTop = container.scrollTop;
+  const scrollTop = $('order-scroll').scrollTop;
   container.innerHTML = order.items.length ? order.items.map((item, index) => {
     const active = item.id === order.activeId;
     const name = itemName(item);
     const cost = itemCosts(item);
     return `<section class="order-item${active ? ' active' : ''}" data-order-item="${item.id}">
       <div class="order-item-heading">
-        <button type="button" class="order-item-select" data-edit-item="${item.id}" aria-pressed="${active}">
+        <button type="button" class="order-item-select" data-edit-item="${item.id}" aria-label="編輯第${index + 1}件${name}" aria-pressed="${active}">
           ${equipmentSprite(item.item)}<strong>${name}</strong><span class="order-index">#${index + 1}</span>
         </button>
         <button type="button" class="icon-button" data-remove-item="${item.id}" aria-label="移除第${index + 1}件${name}">${icon('close')}</button>
@@ -389,7 +391,7 @@ function renderBuilder() {
       <div class="item-subtotal"><span>小計</span><strong data-item-subtotal="${item.id}">${formatMoney(cost.subtotal)}</strong></div>
     </section>`;
   }).join('') : '<p class="builder-empty">選擇裝備加入清單。</p>';
-  container.scrollTop = scrollTop;
+  $('order-scroll').scrollTop = scrollTop;
   $('clear-recipe').hidden = order.items.length === 0;
   $('order-summary').hidden = order.items.length === 0;
   updateCosts();
@@ -407,11 +409,13 @@ function previewItems() {
 
 function renderTrimEditor() {
   const enabled = armorTrims.armorParts.includes(recipe.item);
-  const worn = previewItems();
+  const equipped = previewItems();
+  const worn = equipped.filter((item) => !order.hiddenArmorParts.includes(item.item));
   $('armor-parts').innerHTML = armorTrims.armorParts.map((part) => {
-    const item = worn.find((entry) => entry.item === part);
-    return `<button type="button" class="armor-part" data-armor-part="${part}" aria-pressed="${recipe.item === part}" aria-label="${equipment[part].name}，${item ? '編輯已穿戴的部位' : '加入並編輯'}"${item ? ' data-equipped="true"' : ''}>
-      ${equipmentSprite(part)}<span>${equipment[part].name}</span>${item ? '<span class="part-equipped" aria-hidden="true">✓</span>' : ''}</button>`;
+    const item = equipped.find((entry) => entry.item === part);
+    const visible = Boolean(item) && !order.hiddenArmorParts.includes(part);
+    return `<label class="armor-visibility${visible ? ' is-visible' : ''}${!item ? ' is-unavailable' : ''}"${!item ? ` title="請先從上方選擇${equipment[part].name}"` : ''}>
+      <input type="checkbox" data-armor-part="${part}" aria-label="在盔甲座顯示${equipment[part].name}" aria-controls="armor-view"${visible ? ' checked' : ''}${!item ? ' disabled' : ''}><span>${equipment[part].name}</span></label>`;
   }).join('');
   $('trim-editor-title').textContent = enabled ? `盔甲紋樣 · ${equipment[recipe.item].name}` : '盔甲紋樣';
   $('trim-fields').disabled = !enabled;
@@ -516,6 +520,29 @@ function closeDialog() {
   if (dialog.open) dialog.close();
 }
 
+function openOrder() {
+  if (orderDialog.open) return;
+  updateCosts();
+  orderDialog.showModal();
+  syncOrderState();
+}
+
+function closeOrder() {
+  if (orderDialog.open) orderDialog.close();
+  syncOrderState();
+}
+
+function syncOrderState() {
+  document.body.classList.toggle('order-open', orderDialog.open);
+  $('open-order').setAttribute('aria-expanded', String(orderDialog.open));
+}
+
+function focusChoice(id) {
+  const target = orderDialog.open ? $('order-items').querySelector(`[data-details="${id}"]`) :
+    $('card-grid').querySelector(`[data-enchantment="${id}"]`);
+  (target || (orderDialog.open ? $('close-order') : null))?.focus({ preventScroll: true });
+}
+
 function addChoice(entry) {
   if (entry.collection === 'excellent' && specialCount(recipe) >= specialEnchantmentLimit) {
     notify(`每件裝備最多選 ${specialEnchantmentLimit} 個特殊附魔。`);
@@ -524,14 +551,14 @@ function addChoice(entry) {
   recipe.choices.push({ id: entry.id, level: saleLevels(entry.id).at(-1) });
   closeDialog();
   applyRecipeChange();
-  $('card-grid').querySelector(`[data-enchantment="${entry.id}"]`)?.focus({ preventScroll: true });
+  focusChoice(entry.id);
 }
 
 function removeChoice(id) {
   recipe.choices = recipe.choices.filter((choice) => choice.id !== id);
   closeDialog();
   applyRecipeChange();
-  $('card-grid').querySelector(`[data-enchantment="${id}"]`)?.focus({ preventScroll: true });
+  focusChoice(id);
 }
 
 function clearConflictFeedback() {
@@ -610,7 +637,7 @@ function openEditor() {
   const panel = armor ? document.querySelector('.trim-panel') : $('catalog');
   const { top } = panel.getBoundingClientRect();
   const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
-  const visibleTop = headerBottom + (matchMedia('(max-width: 1200px)').matches ?
+  const visibleTop = headerBottom + (matchMedia('(max-width: 900px)').matches ?
     document.querySelector('.preview-panel').getBoundingClientRect().height : 0) + 12;
   (armor ? $('trim-editor-title') : $('catalog-title')).focus({ preventScroll: true });
   if (top < visibleTop || top > window.innerHeight - 80) {
@@ -630,11 +657,6 @@ function activateItem(id, scrollToCatalog = true) {
   }
   closeDialog();
   applyRecipeChange();
-  const list = $('order-items');
-  const active = list.querySelector(`[data-order-item="${id}"]`);
-  if (active && list.scrollHeight > list.clientHeight) {
-    list.scrollTop += active.getBoundingClientRect().top - list.getBoundingClientRect().top;
-  }
   if (scrollToCatalog) openEditor();
 }
 
@@ -716,7 +738,7 @@ function downloadRecipe() {
   const link = document.createElement('a');
   link.href = url;
   link.download = '寰宇星鍛重工-裝備清單.txt';
-  document.body.append(link);
+  (orderDialog.open ? orderDialog : document.body).append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
@@ -744,9 +766,13 @@ $('card-grid').addEventListener('click', (event) => {
 $('order-items').addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.dataset.editItem) activateItem(button.dataset.editItem);
+  if (button.dataset.editItem) {
+    closeOrder();
+    activateItem(button.dataset.editItem);
+  }
   if (button.dataset.removeItem) removeItem(button.dataset.removeItem);
   if (button.dataset.duplicateItem) {
+    closeOrder();
     const original = order.items.find(({ id }) => id === button.dataset.duplicateItem);
     const copy = newItem(original.item);
     copy.material = original.material;
@@ -787,11 +813,23 @@ $('order-items').addEventListener('change', (event) => {
 });
 
 $('export-recipe').addEventListener('click', downloadRecipe);
-$('armor-parts').addEventListener('click', (event) => {
-  const button = event.target.closest('[data-armor-part]');
-  if (!button) return;
-  selectEquipment(button.dataset.armorPart);
-  $('armor-parts').querySelector(`[data-armor-part="${button.dataset.armorPart}"]`)?.focus({ preventScroll: true });
+$('open-order').addEventListener('click', openOrder);
+$('close-order').addEventListener('click', closeOrder);
+orderDialog.addEventListener('close', syncOrderState);
+orderDialog.addEventListener('click', (event) => {
+  if (event.target !== orderDialog) return;
+  const rect = orderDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeOrder();
+});
+$('armor-parts').addEventListener('change', (event) => {
+  const input = event.target;
+  const part = input.dataset.armorPart;
+  if (!part || !previewItems().some((item) => item.item === part)) return;
+  order.hiddenArmorParts = order.hiddenArmorParts.filter((entry) => entry !== part);
+  if (!input.checked) order.hiddenArmorParts.push(part);
+  saveDraft();
+  renderTrimEditor();
+  $('armor-parts').querySelector(`[data-armor-part="${part}"]`)?.focus({ preventScroll: true });
 });
 $('armor-material').addEventListener('change', (event) => {
   if (!armorTrims.armorParts.includes(recipe.item) ||
@@ -816,11 +854,12 @@ $('clear-recipe').addEventListener('click', () => {
   order.items = [];
   order.activeId = null;
   order.previewIds = {};
+  order.hiddenArmorParts = [];
   recipe = emptyRecipe();
   $('search').value = '';
   closeDialog();
   applyRecipeChange();
-  $('equipment-grid').querySelector('button').focus({ preventScroll: true });
+  (orderDialog.open ? $('close-order') : $('equipment-grid').querySelector('button')).focus({ preventScroll: true });
   notify('已清空裝備清單。');
 });
 
@@ -831,7 +870,7 @@ dialog.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === '/' && recipe.item && !dialog.open && !event.target.matches('input, select, textarea, [contenteditable]')) {
+  if (event.key === '/' && recipe.item && !dialog.open && !orderDialog.open && !event.target.matches('input, select, textarea, [contenteditable]')) {
     event.preventDefault();
     $('search').focus();
   }
@@ -842,7 +881,7 @@ new ResizeObserver(([entry]) => {
 }).observe(document.querySelector('.preview-panel'));
 
 document.addEventListener('focusin', ({ target }) => {
-  if (!matchMedia('(max-width: 1200px)').matches || !target.matches('button, input, select') ||
+  if (!matchMedia('(max-width: 900px)').matches || !target.matches('button, input, select') ||
       !target.closest('.trim-panel, .catalog')) return;
   const preview = document.querySelector('.preview-panel').getBoundingClientRect();
   const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;

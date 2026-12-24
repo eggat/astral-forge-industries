@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=zh-enchants-1">
+  <link rel="stylesheet" href="styles.css?v=order-dialog-1">
   <script defer src="enchantment-stats.js"></script>
   <script defer src="enchantment-text.js?v=zh-enchants-1"></script>
   <script defer src="vanilla-enchantments.js"></script>
   <script defer src="prices.js"></script>
   <script defer src="trim-data.js"></script>
-  <script defer src="app.js?v=bilingual-enchants-1"></script>
+  <script defer src="app.js?v=order-dialog-1"></script>
   <script type="module" src="armor-preview.js"></script>
 </head>
 <body>
@@ -26,7 +26,7 @@
         <img src="assets/mark.svg" alt="" width="37" height="37">
         <span class="brand-name">寰宇星鍛重工<small>ASTRAL FORGE INDUSTRIES</small></span>
       </a>
-      <a class="recipe-link" href="#builder">裝備清單<span id="nav-count" class="nav-count" hidden></span></a>
+      <button type="button" class="recipe-link" id="open-order" aria-haspopup="dialog" aria-controls="builder" aria-expanded="false">裝備清單<span id="nav-count" class="nav-count" hidden></span></button>
     </div>
   </header>
 
@@ -52,8 +52,10 @@
         </div>
         <div class="trim-panel">
           <h2 id="trim-editor-title" tabindex="-1">盔甲紋樣</h2>
-          <div id="armor-parts" class="armor-parts" role="group" aria-label="選擇要編輯的盔甲部位"></div>
-          <p id="trim-message" class="trim-message">點選部位加入或編輯盔甲。</p>
+          <p class="trim-label" id="armor-visibility-label">盔甲座顯示部位</p>
+          <div id="armor-parts" class="armor-parts" role="group" aria-labelledby="armor-visibility-label"></div>
+          <p class="preview-caption">只切換展示，不影響清單與金額。</p>
+          <p id="trim-message" class="trim-message">請從上方「選擇裝備」加入或編輯盔甲。</p>
           <fieldset id="trim-fields" disabled>
             <div class="trim-selectors">
               <div><label class="trim-label" for="armor-material">盔甲材質</label><select id="armor-material"></select></div>
@@ -91,15 +93,21 @@
         <div class="card-grid" id="card-grid"></div>
       </section>
     </div>
+  </main>
 
-    <aside class="builder" id="builder" aria-labelledby="builder-title">
+    <dialog class="builder order-dialog" id="builder" aria-labelledby="builder-title">
       <div class="builder-content">
         <div class="builder-header">
           <h2 id="builder-title">裝備清單</h2>
-          <button type="button" class="text-button" id="clear-recipe" hidden>清空</button>
+          <div class="builder-actions">
+            <button type="button" class="text-button" id="clear-recipe" hidden>清空</button>
+            <button type="button" class="icon-button" id="close-order" aria-label="關閉裝備清單" autofocus><span data-icon="close"></span></button>
+          </div>
         </div>
-        <div class="builder-body">
+        <div class="builder-body" id="order-scroll">
           <div id="order-items" class="order-items"></div>
+        </div>
+        <div class="builder-footer">
           <div id="order-summary" class="order-summary" hidden>
             <div><span>裝備費</span><span id="equipment-total"></span></div>
             <div><span>附魔費</span><span id="enchantment-total"></span></div>
@@ -111,8 +119,7 @@
           <p class="draft-note" id="draft-note" hidden></p>
         </div>
       </div>
-    </aside>
-  </main>
+    </dialog>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
