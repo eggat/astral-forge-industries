@@ -148,6 +148,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .builder-header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .builder-actions { display: flex; align-items: center; gap: 14px; }
 .builder-actions .icon-button { min-width: 40px; min-height: 40px; font-size: 20px; }
+.builder-toolbar { display: flex; flex: none; gap: 8px; padding: 8px 18px; border-bottom: 1px solid var(--line); background: #101923; }
+.builder-toolbar .button { min-height: 40px; }
 .builder-body { flex: 1; min-height: 0; padding: 16px 18px; overflow-y: auto; overscroll-behavior: contain; }
 .builder-footer { flex: none; padding: 12px 18px 16px; border-top: 1px solid var(--line); background: #101923; }
 .order-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
@@ -261,6 +263,8 @@ dialog::backdrop { background: #060a10c2; }
   .order-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
   .builder-content { max-height: calc(100dvh - 18px); }
   .builder-header, .builder-body { padding: 12px; }
+  .builder-toolbar { padding-inline: 12px; }
+  .builder-toolbar .button { flex: 1; }
   .builder-footer { padding: 10px 12px 12px; }
   .order-items { grid-template-columns: minmax(0, 1fr); }
 }

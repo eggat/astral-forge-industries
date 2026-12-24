@@ -408,6 +408,8 @@ function renderBuilder() {
   }).join('') : '<p class="builder-empty">選擇裝備加入清單。</p>';
   $('order-scroll').scrollTop = scrollTop;
   $('clear-recipe').hidden = order.items.length === 0;
+  $('expand-all-items').disabled = order.items.length === 0;
+  $('collapse-all-items').disabled = order.items.length === 0;
   $('order-summary').hidden = order.items.length === 0;
   updateCosts();
   showStorageStatus();
@@ -837,6 +839,11 @@ $('order-items').addEventListener('change', (event) => {
 $('export-recipe').addEventListener('click', downloadRecipe);
 $('open-order').addEventListener('click', openOrder);
 $('close-order').addEventListener('click', closeOrder);
+function setAllItemsExpanded(expanded) {
+  $('order-items').querySelectorAll('[data-config-item]').forEach((item) => { item.open = expanded; });
+}
+$('expand-all-items').addEventListener('click', () => setAllItemsExpanded(true));
+$('collapse-all-items').addEventListener('click', () => setAllItemsExpanded(false));
 orderDialog.addEventListener('close', syncOrderState);
 orderDialog.addEventListener('click', (event) => {
   if (event.target !== orderDialog) return;
