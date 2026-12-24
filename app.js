@@ -295,7 +295,7 @@ function renderCard(entry) {
           <span id="name-${entry.id}" class="card-title${curse ? ' curse-title' : ''}">
             ${entry.title} <span class="enchant-level" title="等級上限 ${roman[entry.maxLevel]}">${roman[displayedLevel]}</span>
           </span>
-          ${entry.collection === 'vanilla' ? `<span class="english-name" lang="en">${entry.name}</span>` : ''}
+          <span class="english-name" lang="en">${entry.name}</span>
           ${anvilOnly ? '<span class="anvil-label">鐵砧限定</span>' : ''}
         </span>
         ${added ? `<span class="selection-mark" aria-hidden="true">${icon('check')}</span>` : ''}
@@ -496,7 +496,7 @@ function details(id) {
   const entry = byId.get(id);
   const added = recipe.choices.some((choice) => choice.id === id);
   const conflicts = entry.conflicts.filter((name) => byName.has(name)).map((name) => byName.get(name).title);
-  const subtitle = entry.collection === 'excellent' ? collections.excellent.name : `${entry.name} · ${collections.vanilla.name}`;
+  const subtitle = `${entry.name} · ${collections[entry.collection].name}`;
   openDialog(`${entry.title} <span class="enchant-level">${roman[entry.maxLevel]}</span>`, subtitle, `
     <p class="dialog-description">${entry.description}</p>
     <dl class="detail-properties">
@@ -687,7 +687,7 @@ function recipeText() {
         lines.push(`   ${info.name}`);
         for (const choice of choices) {
           const entry = byId.get(choice.id);
-          const reference = entry.collection === 'vanilla' ? `（${entry.name}）` : '';
+          const reference = `（${entry.name}）`;
           lines.push(`   - ${entry.title} ${roman[choice.level]}${reference}：${formatMoney(enchantmentPrice(choice))}`,
             `     ${entry.description}`);
         }
