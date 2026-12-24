@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <meta name="description" content="寰宇星鍛重工，為你的裝備搭配附魔，計算維幣報價並匯出鍛造清單。">
+  <title>寰宇星鍛重工 · 附魔圖鑑與配方</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="enchantment-stats.js"></script>
+  <script defer src="enchantment-text.js"></script>
+  <script defer src="vanilla-enchantments.js"></script>
+  <script defer src="prices.js"></script>
+  <script defer src="trim-data.js"></script>
+  <script defer src="app.js"></script>
+  <script type="module" src="armor-preview.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="寰宇星鍛重工首頁">
+        <img src="assets/mark.svg" alt="" width="37" height="37">
+        <span class="brand-name">寰宇星鍛重工<small>ASTRAL FORGE INDUSTRIES</small></span>
+      </a>
+      <a class="recipe-link" href="#builder">裝備清單<span id="nav-count" class="nav-count" hidden></span></a>
+    </div>
+  </header>
+
+  <main class="workspace" id="top">
+    <div class="work-area">
+      <section class="equipment-picker" id="equipment-picker" aria-labelledby="equipment-title">
+        <h1 id="equipment-title">選擇裝備</h1>
+        <div class="equipment-grid" id="equipment-grid" role="group" aria-label="目標裝備"></div>
+      </section>
+
+      <section class="appearance" aria-label="盔甲紋樣配置與預覽">
+        <div class="preview-panel">
+          <div class="preview-heading"><h2 id="preview-title" tabindex="-1">整套盔甲展示</h2><span id="preview-name">空盔甲座</span></div>
+          <div id="armor-view" class="armor-view" role="img" aria-label="固定的 3D 盔甲座，請使用下方按鈕切換視角">
+            <p id="preview-status" class="preview-status" role="status">正在載入展示架…</p>
+          </div>
+          <div class="view-buttons" role="group" aria-label="盔甲展示視角">
+            <button type="button" class="view-button" data-view="front" aria-pressed="true">前</button>
+            <button type="button" class="view-button" data-view="back" aria-pressed="false">後</button>
+            <button type="button" class="view-button" data-view="left" aria-pressed="false">左</button>
+            <button type="button" class="view-button" data-view="right" aria-pressed="false">右</button>
+          </div>
+        </div>
+        <div class="trim-panel">
+          <h2 id="trim-editor-title">盔甲紋樣</h2>
+          <div id="armor-parts" class="armor-parts" role="group" aria-label="選擇要編輯的盔甲部位"></div>
+          <p id="trim-message" class="trim-message">點選部位加入或編輯盔甲。</p>
+          <fieldset id="trim-fields" disabled>
+            <div class="trim-selectors">
+              <div><label class="trim-label" for="armor-material">盔甲材質</label><select id="armor-material"></select></div>
+              <div><label class="trim-label" for="trim-pattern">紋樣模板</label><select id="trim-pattern"></select></div>
+            </div>
+            <span class="trim-label" id="trim-material-label">紋樣材質</span>
+            <div id="trim-materials" class="trim-materials" role="group" aria-labelledby="trim-material-label"></div>
+          </fieldset>
+          <p id="trim-price" class="trim-price" role="status" hidden></p>
+          <p class="preview-caption">各部位獨立設定，整套同步展示。</p>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-header">
+          <div class="catalog-heading">
+            <h2 id="catalog-title" tabindex="-1">附魔</h2>
+            <span id="catalog-description" hidden></span>
+          </div>
+          <div class="search-field" id="catalog-search" hidden>
+            <span data-icon="search"></span>
+            <label for="search" class="sr-only">搜尋附魔</label>
+            <input id="search" type="search" placeholder="搜尋附魔名稱或效果…" autocomplete="off">
+          </div>
+        </div>
+        <div class="catalog-collections" id="collections" role="group" aria-label="附魔來源">
+          <button type="button" class="collection-button" data-collection="vanilla" aria-pressed="true">
+            原版附魔
+          </button>
+          <button type="button" class="collection-button" data-collection="excellent" aria-pressed="false">
+            ExcellentEnchants <span class="special-count" id="special-count" hidden></span>
+          </button>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite" hidden></p>
+        <div class="card-grid" id="card-grid"></div>
+      </section>
+    </div>
+
+    <aside class="builder" id="builder" aria-labelledby="builder-title">
+      <div class="builder-content">
+        <div class="builder-header">
+          <h2 id="builder-title">裝備清單</h2>
+          <button type="button" class="text-button" id="clear-recipe" hidden>清空</button>
+        </div>
+        <div class="builder-body">
+          <div id="order-items" class="order-items"></div>
+          <div id="order-summary" class="order-summary" hidden>
+            <div><span>裝備費</span><span id="equipment-total"></span></div>
+            <div><span>附魔費</span><span id="enchantment-total"></span></div>
+            <div id="trim-total-row" hidden><span>模板加工費</span><span id="trim-total"></span></div>
+            <div class="grand-total"><strong>總額</strong><strong id="grand-total"></strong></div>
+          </div>
+          <p class="price-status" id="price-status" role="status" hidden></p>
+          <button type="button" class="button button-primary export-button" id="export-recipe" disabled>下載 TXT</button>
+          <p class="draft-note" id="draft-note" hidden></p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>附魔資料來源 <a href="https://github.com/misode/mcmeta/tree/26.4.1-data/data/minecraft/enchantment" target="_blank" rel="noopener noreferrer">Minecraft Java 26.4.1 <span data-icon="external"></span></a> <a href="https://nightexpressdev.com/excellentenchants/enchantments/list/" target="_blank" rel="noopener noreferrer">ExcellentEnchants Wiki <span data-icon="external"></span></a></p>
+      <p>Minecraft 社群工具，與 Mojang 或 Microsoft 無關。</p>
+    </div>
+  </footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <p class="sr-only" id="conflict-status" role="status"></p>
+</body>
+</html>
