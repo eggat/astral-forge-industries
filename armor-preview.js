@@ -165,8 +165,8 @@ function clothingBox(width, height, depth, u, v, inflate, position, material, mi
 function initialize() {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1.1, 1.1, 1.2, -1.2, 0.1, 30);
-  camera.position.set(0, 1.17, 5);
-  camera.lookAt(0, 0.96, 0);
+  camera.position.set(0, 1.11, 5);
+  camera.lookAt(0, 0.90, 0);
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
@@ -244,10 +244,13 @@ function initialize() {
     const width = Math.max(host.clientWidth, 1);
     const height = Math.max(host.clientHeight, 1);
     const aspect = width / height;
-    camera.left = -1.16 * aspect;
-    camera.right = 1.16 * aspect;
-    camera.top = 1.16;
-    camera.bottom = -1.16;
+    // Frame the armor more tightly, while keeping the whole stand and plinth
+    // visible in every direction, including narrow phone screens.
+    const halfHeight = Math.max(1.04, .79 / aspect);
+    camera.left = -halfHeight * aspect;
+    camera.right = halfHeight * aspect;
+    camera.top = halfHeight;
+    camera.bottom = -halfHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     render();
