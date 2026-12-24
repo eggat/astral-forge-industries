@@ -45,7 +45,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .nav-count { padding: 1px 5px; border-radius: 2px; background: #4b3525; color: var(--accent); font: 700 14px/1.15 var(--pixel); }
 
 .workspace { background: #080e161f; display: block; flex: 1; width: 100%; }
-.work-area { display: grid; grid-template-columns: clamp(320px, 36vw, 480px) minmax(0, 1fr); align-content: start; min-width: 0; }
+.work-area { display: grid; grid-template-columns: clamp(320px, 36vw, 480px) minmax(0, 1fr); column-gap: clamp(16px, 1.25vw, 24px); align-content: start; min-width: 0; }
 .equipment-picker, .catalog, .builder, #top { scroll-margin-top: var(--header-height); }
 .equipment-picker { grid-column: 1 / -1; padding: 22px var(--page-pad) 20px; border-bottom: 1px solid #66503c; background: linear-gradient(90deg, #101923e6, #101923ad), url("assets/astral-forge-background.png") center 47% / cover; }
 .equipment-picker h1, .catalog h2, .builder h2 { font-size: 23px; font-weight: 800; line-height: 1.2; }
