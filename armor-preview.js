@@ -92,9 +92,12 @@ function clothingBox(width, height, depth, u, v, inflate, position, material, mi
   const uv = geometry.attributes.uv;
   for (let face = 0; face < faces.length; face++) {
     const [x, y, w, h] = faces[face];
+    // Minecraft reverses the bottom face's vertical UV direction.
+    const top = face === 3 ? y + h : y;
+    const bottom = face === 3 ? y : y + h;
     const coordinates = [
-      [x / 64, 1 - y / textureHeight], [(x + w) / 64, 1 - y / textureHeight],
-      [x / 64, 1 - (y + h) / textureHeight], [(x + w) / 64, 1 - (y + h) / textureHeight],
+      [x / 64, 1 - top / textureHeight], [(x + w) / 64, 1 - top / textureHeight],
+      [x / 64, 1 - bottom / textureHeight], [(x + w) / 64, 1 - bottom / textureHeight],
     ];
     for (let vertex = 0; vertex < 4; vertex++) uv.setXY(face * 4 + vertex, ...coordinates[vertex]);
   }
@@ -212,7 +215,7 @@ function initialize() {
           map: textures[index], transparent: true, alphaTest: .1, side: THREE.DoubleSide,
         });
         const add = (...args) => armor.add(clothingBox(...args, createMaterial()));
-        if (piece.item === 'helmet') add(8, 8, 8, 0, 0, 1, [0, 28, 0]);
+        if (piece.item === 'helmet') add(8, 8, 8, 0, 0, 1, [0, 27, 0]);
         if (piece.item === 'chestplate') {
           add(8, 12, 4, 16, 16, 1, [0, 18, 0]);
           add(4, 12, 4, 40, 16, 1, [-6, 18, 0]);
@@ -220,12 +223,12 @@ function initialize() {
         }
         if (piece.item === 'leggings') {
           add(8, 12, 4, 16, 16, .5, [0, 18, 0]);
-          add(4, 12, 4, 0, 16, .5, [-2, 6, 0]);
-          armor.add(clothingBox(4, 12, 4, 0, 16, .5, [2, 6, 0], createMaterial(), true));
+          add(4, 12, 4, 0, 16, .4, [-1.9, 7, 0]);
+          armor.add(clothingBox(4, 12, 4, 0, 16, .4, [1.9, 7, 0], createMaterial(), true));
         }
         if (piece.item === 'boots') {
-          add(4, 12, 4, 0, 16, 1, [-2, 6, 0]);
-          armor.add(clothingBox(4, 12, 4, 0, 16, 1, [2, 6, 0], createMaterial(), true));
+          add(4, 12, 4, 0, 16, .9, [-1.9, 7, 0]);
+          armor.add(clothingBox(4, 12, 4, 0, 16, .9, [1.9, 7, 0], createMaterial(), true));
         }
       }
       status.hidden = true;

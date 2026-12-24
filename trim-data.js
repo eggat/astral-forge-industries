@@ -130,11 +130,6 @@ const armorTrims = {
       "id": "amethyst",
       "name": "紫水晶",
       "color": "#9A5CC6"
-    },
-    {
-      "id": "resin",
-      "name": "樹脂",
-      "color": "#FC7812"
     }
   ]
 };

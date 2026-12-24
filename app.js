@@ -120,9 +120,9 @@ function readDraft() {
       const item = newItem(value.item);
       if (item.material && Object.hasOwn(priceList.equipment[item.item], value.material)) item.material = value.material;
       if (armorTrims.armorParts.includes(item.item) && value.trim &&
-          armorTrims.patterns.some(({ id }) => id === value.trim.pattern) &&
-          armorTrims.materials.some(({ id }) => id === value.trim.material)) {
-        item.trim = { pattern: value.trim.pattern, material: value.trim.material };
+          armorTrims.patterns.some(({ id }) => id === value.trim.pattern)) {
+        item.trim = { pattern: value.trim.pattern, material:
+          armorTrims.materials.some(({ id }) => id === value.trim.material) ? value.trim.material : 'gold' };
       }
       if (typeof value.id === 'string' && /^[a-zA-Z0-9-]{1,64}$/.test(value.id) &&
           !draft.items.some((existing) => existing.id === value.id)) item.id = value.id;
@@ -197,7 +197,7 @@ function equipmentPriceText(item) {
 
 function trimPrice(item) {
   if (!item.trim) return 0n;
-  const value = priceList.trims?.[item.trim.pattern];
+  const value = priceList.trims?.[item.trim.pattern] ?? priceList.trims?.default;
   return moneyInCents(value && typeof value === 'object' ? value[item.trim.material] : value);
 }
 
@@ -427,7 +427,8 @@ function renderTrimEditor() {
       <span style="--trim-color:${material.color}" aria-hidden="true"></span>${material.name}</button>`
   ).join('');
   $('trim-price').hidden = !recipe.trim;
-  $('trim-price').textContent = recipe.trim ? (trimPrice(recipe) === null ? '模板加工費待提供，預覽與選擇已啟用。' : `模板加工費：${formatMoney(trimPrice(recipe))}／件`) : '';
+  $('trim-price').textContent = recipe.trim ? (trimPrice(recipe) === 0n ? '模板免費（0 維幣）' :
+    trimPrice(recipe) === null ? '模板加工費待提供，預覽與選擇已啟用。' : `模板加工費：${formatMoney(trimPrice(recipe))}／件`) : '';
   window.dispatchEvent(new CustomEvent('forge:preview', { detail: { pieces: worn.map((item) => ({
     item: item.item, material: item.material, trim: item.trim ? { ...item.trim } : null,
   })) } }));

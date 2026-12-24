@@ -24,7 +24,7 @@ node server.js
 
 GitHub Pages 使用 `main` 分支的根目錄發布；`.nojekyll` 讓靜態檔案直接提供服務。將網站更新提交並推送至 `main` 後，GitHub Pages 會重新部署。不需要額外的建置工具或伺服器。
 
-價目表位於 `prices.js`。模板加工費目前待提供，選用未列價模板時仍可預覽，但需補齊價格後才能匯出完整報價。
+價目表位於 `prices.js`。所有盔甲紋樣模板免費，可使用 10 種紋樣材質（不提供樹脂）；選用模板不會增加總額，也不會阻擋 TXT 匯出。
 
 ## 資料與素材來源
 
@@ -34,3 +34,5 @@ GitHub Pages 使用 `main` 分支的根目錄發布；`.nojekyll` 讓靜態檔�
 - Three.js 的授權保留於 [THREE-LICENSE.txt](vendor/THREE-LICENSE.txt)。
 
 本專案為 Minecraft 社群工具，與 Mojang 或 Microsoft 無關。
+
+盔甲、紋樣與調色盤採用上述版本的原版材質檔；3D 預覽使用網頁的固定姿勢及光照，與遊戲內環境、光影模組或資源包的最終畫面可能不同。

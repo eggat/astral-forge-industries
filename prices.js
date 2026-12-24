@@ -1,7 +1,7 @@
 // 來源：使用者提供的 Book 3.pdf。附魔僅販售表列等級，未列價裝備依指示自備。
 const priceList = {
   currency: "維幣",
-  trims: {},
+  trims: { default: 0 },
   materials: {"diamond": "鑽石", "netherite": "獄髓"},
   suppliedEquipment: ["bow", "crossbow", "fishing-rod", "trident", "mace", "spear", "elytra", "shield", "shears"],
   equipment: {
