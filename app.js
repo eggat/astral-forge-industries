@@ -43,13 +43,13 @@ const spritePositions = new Map(equipmentEntries.filter(([type]) => type !== 'sp
 ]));
 const collections = {
   vanilla: { name: '原版附魔', source: 'https://github.com/misode/mcmeta/tree/26.4.1-data/data/minecraft/enchantment' },
-  excellent: { name: 'ExcellentEnchants', source: 'https://nightexpressdev.com/excellentenchants/enchantments/list/' },
+  excellent: { name: '特殊附魔', source: 'https://nightexpressdev.com/excellentenchants/enchantments/list/' },
 };
 
 const featured = ['thunder', 'dragon-heart', 'veinminer', 'dragonfire-arrows', 'soulbound', 'double-catch', 'vampire', 'flame-walker', 'treefeller'];
 const excellentEnchantments = enchantmentStats.map((entry) => {
-  const [title, description] = enchantmentText[entry.id];
-  return { ...entry, title, description };
+  const [title, description, aliases = []] = enchantmentText[entry.id];
+  return { ...entry, title, description, aliases };
 });
 const excellentById = new Map(excellentEnchantments.map((entry) => [entry.id, entry]));
 const hasDrawback = (entry) => entry.name.startsWith('Curse of ') || entry.id === 'kamikadze';
@@ -59,7 +59,7 @@ const catalog = [
     .map((entry) => ({ ...entry, collection: 'excellent' })),
 ].filter((entry) => Object.hasOwn(priceList.enchantments, entry.id)).map((entry) => ({
   ...entry,
-  searchText: `${entry.name} ${entry.title} ${entry.description} ${priceList.aliases?.[entry.id] || ''}`.toLowerCase(),
+  searchText: `${entry.name} ${entry.title} ${entry.description} ${(entry.aliases || []).join(' ')} ${priceList.aliases?.[entry.id] || ''}`.toLowerCase(),
 })).sort((a, b) => Number(hasDrawback(a)) - Number(hasDrawback(b)));
 const byId = new Map(catalog.map((entry) => [entry.id, entry]));
 const byName = new Map(catalog.map((entry) => [entry.name, entry]));
@@ -295,7 +295,7 @@ function renderCard(entry) {
           <span id="name-${entry.id}" class="card-title${curse ? ' curse-title' : ''}">
             ${entry.title} <span class="enchant-level" title="等級上限 ${roman[entry.maxLevel]}">${roman[displayedLevel]}</span>
           </span>
-          <span class="english-name" lang="en">${entry.name}</span>
+          ${entry.collection === 'vanilla' ? `<span class="english-name" lang="en">${entry.name}</span>` : ''}
           ${anvilOnly ? '<span class="anvil-label">鐵砧限定</span>' : ''}
         </span>
         ${added ? `<span class="selection-mark" aria-hidden="true">${icon('check')}</span>` : ''}
@@ -496,7 +496,8 @@ function details(id) {
   const entry = byId.get(id);
   const added = recipe.choices.some((choice) => choice.id === id);
   const conflicts = entry.conflicts.filter((name) => byName.has(name)).map((name) => byName.get(name).title);
-  openDialog(`${entry.title} <span class="enchant-level">${roman[entry.maxLevel]}</span>`, `${entry.name} · ${collections[entry.collection].name}`, `
+  const subtitle = entry.collection === 'excellent' ? collections.excellent.name : `${entry.name} · ${collections.vanilla.name}`;
+  openDialog(`${entry.title} <span class="enchant-level">${roman[entry.maxLevel]}</span>`, subtitle, `
     <p class="dialog-description">${entry.description}</p>
     <dl class="detail-properties">
       ${entry.category ? `<dt>分類</dt><dd>${categoryNames[entry.category]}</dd>` : ''}
@@ -686,7 +687,8 @@ function recipeText() {
         lines.push(`   ${info.name}`);
         for (const choice of choices) {
           const entry = byId.get(choice.id);
-          lines.push(`   - ${entry.title} ${roman[choice.level]}（${entry.name}）：${formatMoney(enchantmentPrice(choice))}`,
+          const reference = entry.collection === 'vanilla' ? `（${entry.name}）` : '';
+          lines.push(`   - ${entry.title} ${roman[choice.level]}${reference}：${formatMoney(enchantmentPrice(choice))}`,
             `     ${entry.description}`);
         }
       }
