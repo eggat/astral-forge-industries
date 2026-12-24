@@ -727,8 +727,7 @@ function recipeText() {
         for (const choice of choices) {
           const entry = byId.get(choice.id);
           const reference = `（${entry.name}）`;
-          lines.push(`   - ${entry.title} ${roman[choice.level]}${reference}：${formatMoney(enchantmentPrice(choice))}`,
-            `     ${entry.description}`);
+          lines.push(`   - ${entry.title} ${roman[choice.level]}${reference}：${formatMoney(enchantmentPrice(choice))}`);
         }
       }
       lines.push(`   附魔單價合計：${formatMoney(cost.enchantmentFee)}`,
