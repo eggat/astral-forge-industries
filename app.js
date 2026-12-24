@@ -606,11 +606,13 @@ function toggleChoice(id) {
 
 function openEditor() {
   const armor = armorTrims.armorParts.includes(recipe.item);
-  const panel = armor ? document.querySelector('.appearance') : $('catalog');
+  const panel = armor ? document.querySelector('.trim-panel') : $('catalog');
   const { top } = panel.getBoundingClientRect();
   const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
-  (armor ? $('preview-title') : $('catalog-title')).focus({ preventScroll: true });
-  if (top < headerBottom || top > window.innerHeight - 210) {
+  const visibleTop = headerBottom + (matchMedia('(max-width: 1200px)').matches ?
+    document.querySelector('.preview-panel').getBoundingClientRect().height : 0) + 12;
+  (armor ? $('trim-editor-title') : $('catalog-title')).focus({ preventScroll: true });
+  if (top < visibleTop || top > window.innerHeight - 80) {
     panel.scrollIntoView({ block: 'start' });
   }
 }
@@ -830,6 +832,21 @@ document.addEventListener('keydown', (event) => {
   if (event.key === '/' && recipe.item && !dialog.open && !event.target.matches('input, select, textarea, [contenteditable]')) {
     event.preventDefault();
     $('search').focus();
+  }
+});
+
+new ResizeObserver(([entry]) => {
+  document.documentElement.style.setProperty('--preview-height', `${Math.ceil(entry.target.getBoundingClientRect().height)}px`);
+}).observe(document.querySelector('.preview-panel'));
+
+document.addEventListener('focusin', ({ target }) => {
+  if (!matchMedia('(max-width: 1200px)').matches || !target.matches('button, input, select') ||
+      !target.closest('.trim-panel, .catalog')) return;
+  const preview = document.querySelector('.preview-panel').getBoundingClientRect();
+  const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
+  const control = target.getBoundingClientRect();
+  if (preview.top <= headerBottom + 1 && control.top < preview.bottom + 8) {
+    window.scrollBy({ top: control.top - preview.bottom - 12, behavior: 'instant' });
   }
 });
 
