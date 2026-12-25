@@ -207,16 +207,23 @@ h1, h2, h3, h4, p { margin: 0; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 11px; color: var(--muted); font-size: 12px; }
 .footer-inner a:hover { color: var(--text); }
 .footer-inner p a { display: inline-block; margin-left: 6px; color: #cab79e; }
-.guide-reopen { margin-right: 12px; color: var(--accent); }
-.site-guide { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 6; width: min(380px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 14px; border: 1px solid #98744c; border-radius: 4px; background: #151c25; box-shadow: 0 8px 28px #0009; }
-.guide-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--accent); font-size: 12px; }
-.guide-heading .text-button { min-height: 40px; padding-inline: 8px; color: var(--accent); }
-.guide-copy h2 { margin-top: 4px; font-size: 21px; line-height: 1.3; }
-.guide-copy p { margin-top: 8px; color: #d6d6d1; font-size: 14px; line-height: 1.6; }
-.guide-note { margin-top: 12px; color: var(--muted); font-size: 12px; }
+.guide-reopen { margin-right: 12px; color: #38f5e5; }
+.site-guide { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 6; width: min(380px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 14px; border: 2px solid #38f5e5; border-radius: 4px; background: #09262c; box-shadow: inset 0 4px #38f5e5, 0 0 0 3px #05191e, 0 0 28px #38f5e54d, 0 8px 28px #0009; }
+.guide-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #38f5e5; font-size: 12px; }
+#guide-progress { padding: 4px 7px; background: #38f5e5; color: #042a30; font-weight: 800; }
+.guide-heading .text-button { min-height: 40px; padding-inline: 8px; border: 1px solid #38f5e5; border-radius: 3px; color: #a6fff7; }
+.guide-heading .text-button:hover { background: #17444b; color: #fff; }
+.guide-copy h2 { margin-top: 8px; color: #f3ffff; font-size: 21px; line-height: 1.3; }
+.guide-copy p { margin-top: 8px; color: #e0f4f6; font-size: 14px; line-height: 1.6; }
+.guide-note { margin-top: 12px; color: #bbdae1; font-size: 12px; }
 .guide-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
-.guide-actions .button { min-height: 40px; min-width: 88px; }
-.guide-highlight { outline: 2px solid var(--accent); outline-offset: -2px; }
+.guide-actions .button { min-height: 40px; min-width: 88px; border-color: #38f5e5; background: #123c45; color: #d8fffc; }
+.guide-actions .button:hover:not(:disabled) { background: #1b525a; }
+.guide-actions .button:disabled { opacity: .45; }
+.guide-actions .button-primary { background: #38f5e5; color: #042a30; box-shadow: none; }
+.guide-actions .button-primary:hover:not(:disabled) { background: #8cfff3; }
+.site-guide button:focus-visible { outline-color: #fff; }
+.guide-highlight { outline: 4px solid #38f5e5; outline-offset: -4px; box-shadow: inset 0 0 0 7px #032f33, inset 0 0 28px #38f5e529; }
 
 dialog { width: min(460px, calc(100% - 26px)); max-height: calc(100dvh - 26px); padding: 0; color: var(--text); border: 1px solid #98744c; border-radius: 4px; background: var(--panel); box-shadow: 0 10px 34px #0008; }
 dialog::backdrop { background: #060a10c2; }
