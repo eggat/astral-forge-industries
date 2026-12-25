@@ -500,6 +500,49 @@ function applyRecipeChange() {
   renderCatalog();
 }
 
+const guideStorageKey = 'astral-forge.guide.v1';
+const guideSteps = [
+  { target: '#equipment-picker', title: '選擇裝備', description: '從上方加入武器、裝備或工具，可一次配置多件。再次點選已加入的種類，就能繼續編輯。' },
+  { target: '.trim-panel', title: '設定紋樣，查看整套盔甲', description: '每個盔甲部位可選不同的紋樣與材質，模板免費。展示區的前、後、左、右按鈕可切換視角；部位勾選框只影響展示。' },
+  { target: '#catalog', title: '挑選附魔', description: '原版與特殊附魔分開顯示，也能搜尋。點一下附魔即可選取或取消；每件裝備最多搭配 5 個特殊附魔。' },
+  { target: '#open-order', title: '檢查清單，匯出 TXT', description: '右上方「裝備清單」可查看所有配置、調整數量、全部展開或收合，並確認小計與總額。下載的 TXT 保留名稱、等級、模板與價格，不含附魔說明。' },
+];
+let guideStep = 0;
+let guidePreviousFocus;
+
+function renderGuideStep() {
+  const step = guideSteps[guideStep];
+  document.querySelectorAll('.guide-highlight').forEach((node) => node.classList.remove('guide-highlight'));
+  const target = document.querySelector(step.target);
+  target.classList.add('guide-highlight');
+  if (!target.closest('.site-header')) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  $('guide-progress').textContent = `使用引導 · ${guideStep + 1} / ${guideSteps.length}`;
+  $('guide-title').textContent = step.title;
+  $('guide-description').textContent = step.description;
+  $('previous-guide').disabled = guideStep === 0;
+  $('next-guide').textContent = guideStep === guideSteps.length - 1 ? '完成引導' : '下一步';
+}
+
+function openGuide() {
+  guidePreviousFocus = document.activeElement;
+  guideStep = 0;
+  $('site-guide').hidden = false;
+  $('open-guide').setAttribute('aria-expanded', 'true');
+  renderGuideStep();
+  $('skip-guide').focus({ preventScroll: true });
+}
+
+function finishGuide(status) {
+  if ($('site-guide').hidden) return;
+  $('site-guide').hidden = true;
+  $('open-guide').setAttribute('aria-expanded', 'false');
+  document.querySelectorAll('.guide-highlight').forEach((node) => node.classList.remove('guide-highlight'));
+  try { localStorage.setItem(guideStorageKey, status); } catch { /* The guide still closes when browser storage is unavailable. */ }
+  const target = guidePreviousFocus?.isConnected && guidePreviousFocus !== document.body ?
+    guidePreviousFocus : $('equipment-grid').querySelector('button');
+  target?.focus({ preventScroll: true });
+}
+
 function openDialog(title, subtitle, body, handlers = {}) {
   dialog.innerHTML = `<div class="dialog-head"><div><h2 id="dialog-title">${title}</h2>${subtitle ? `<p>${subtitle}</p>` : ''}</div>
     <button type="button" class="icon-button" data-dialog="close" aria-label="關閉" autofocus>${icon('close')}</button></div>
@@ -837,6 +880,22 @@ $('order-items').addEventListener('change', (event) => {
 });
 
 $('export-recipe').addEventListener('click', downloadRecipe);
+$('open-guide').addEventListener('click', openGuide);
+$('skip-guide').addEventListener('click', () => finishGuide('skipped'));
+$('previous-guide').addEventListener('click', () => {
+  if (guideStep > 0) {
+    guideStep--;
+    renderGuideStep();
+    if (guideStep === 0) $('next-guide').focus({ preventScroll: true });
+  }
+});
+$('next-guide').addEventListener('click', () => {
+  if (guideStep === guideSteps.length - 1) finishGuide('completed');
+  else {
+    guideStep++;
+    renderGuideStep();
+  }
+});
 $('open-order').addEventListener('click', openOrder);
 $('close-order').addEventListener('click', closeOrder);
 function setAllItemsExpanded(expanded) {
@@ -899,6 +958,10 @@ dialog.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !$('site-guide').hidden && !dialog.open && !orderDialog.open) {
+    finishGuide('skipped');
+    return;
+  }
   if (event.key === '/' && recipe.item && !dialog.open && !orderDialog.open && !event.target.matches('input, select, textarea, [contenteditable]')) {
     event.preventDefault();
     $('search').focus();
@@ -923,3 +986,6 @@ document.addEventListener('focusin', ({ target }) => {
 renderEquipment();
 renderBuilder();
 renderCatalog();
+let guideDismissed = false;
+try { guideDismissed = ['skipped', 'completed'].includes(localStorage.getItem(guideStorageKey)); } catch { /* Browsing remains available without persistent storage. */ }
+if (!guideDismissed) openGuide();

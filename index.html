@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=preview-column-gap-1">
+  <link rel="stylesheet" href="styles.css?v=welcome-guide-1">
   <script defer src="enchantment-stats.js"></script>
   <script defer src="enchantment-text.js?v=zh-enchants-1"></script>
   <script defer src="vanilla-enchantments.js"></script>
   <script defer src="prices.js"></script>
   <script defer src="trim-data.js"></script>
-  <script defer src="app.js?v=order-expand-all-1"></script>
+  <script defer src="app.js?v=welcome-guide-1"></script>
   <script type="module" src="armor-preview.js"></script>
 </head>
 <body>
@@ -128,11 +128,23 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p>附魔資料來源 <a href="https://github.com/misode/mcmeta/tree/26.4.1-data/data/minecraft/enchantment" target="_blank" rel="noopener noreferrer">Minecraft Java 26.4.1 <span data-icon="external"></span></a> <a href="https://nightexpressdev.com/excellentenchants/enchantments/list/" target="_blank" rel="noopener noreferrer">特殊附魔說明文件 <span data-icon="external"></span></a></p>
-      <p>Minecraft 社群工具，與 Mojang 或 Microsoft 無關。</p>
+      <p><button type="button" class="text-button guide-reopen" id="open-guide" aria-controls="site-guide" aria-expanded="false">使用引導</button>Minecraft 社群工具，與 Mojang 或 Microsoft 無關。</p>
     </div>
   </footer>
 
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <section class="site-guide" id="site-guide" role="region" aria-labelledby="guide-title" hidden>
+    <div class="guide-heading"><span id="guide-progress"></span><button type="button" class="text-button" id="skip-guide">跳過引導</button></div>
+    <div class="guide-copy" aria-live="polite" aria-atomic="true">
+      <h2 id="guide-title" tabindex="-1"></h2>
+      <p id="guide-description"></p>
+    </div>
+    <p class="guide-note">可直接下一步，不必先操作；隨時都能跳過。</p>
+    <div class="guide-actions">
+      <button type="button" class="button" id="previous-guide">上一步</button>
+      <button type="button" class="button button-primary" id="next-guide">下一步</button>
+    </div>
+  </section>
   <div class="toast" id="toast" role="status"></div>
   <p class="sr-only" id="conflict-status" role="status"></p>
 </body>
