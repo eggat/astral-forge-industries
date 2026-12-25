@@ -65,6 +65,9 @@ const byId = new Map(catalog.map((entry) => [entry.id, entry]));
 const byName = new Map(catalog.map((entry) => [entry.name, entry]));
 const roman = ['', 'I', 'II', 'III', 'IV', 'V'];
 const specialEnchantmentLimit = 5;
+const maxOrderItems = 100;
+const maxDraftLength = 512 * 1024;
+const maxSearchLength = 120;
 const storageKey = 'astral-forge.order.v2';
 const legacyStorageKey = 'astral-forge.recipe.v1';
 const $ = (id) => document.getElementById(id);
@@ -75,6 +78,14 @@ let toastTimer;
 let conflictFeedback;
 let dialogHandlers = {};
 let storageAvailable = true;
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+}
+
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
 
 document.querySelectorAll('[data-icon]').forEach((node) => {
   node.innerHTML = icon(node.dataset.icon);
@@ -111,17 +122,20 @@ function readDraft() {
   const draft = { name: '', items: [], activeId: null, previewIds: {}, hiddenArmorParts: [] };
   try {
     const raw = localStorage.getItem(storageKey);
-    const saved = JSON.parse(raw || localStorage.getItem(legacyStorageKey) || 'null');
-    if (!saved || typeof saved !== 'object') return draft;
-    if (typeof saved.name === 'string') draft.name = saved.name.slice(0, 60);
+    const serialized = raw || localStorage.getItem(legacyStorageKey) || 'null';
+    if (serialized.length > maxDraftLength) return draft;
+    const saved = JSON.parse(serialized);
+    if (!isRecord(saved)) return draft;
+    if (typeof saved.name === 'string') draft.name = saved.name.slice(0, 240)
+      .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069\ufeff]/g, '').slice(0, 60);
     draft.hiddenArmorParts = armorTrims.armorParts.filter((part) => Array.isArray(saved.hiddenArmorParts) && saved.hiddenArmorParts.includes(part));
     const savedItems = raw ? saved.items : [saved];
     if (!Array.isArray(savedItems)) return draft;
-    for (const value of savedItems) {
-      if (!value || !Object.hasOwn(equipment, value.item)) continue;
+    for (const value of savedItems.slice(0, maxOrderItems)) {
+      if (!isRecord(value) || typeof value.item !== 'string' || !Object.hasOwn(equipment, value.item)) continue;
       const item = newItem(value.item);
-      if (item.material && Object.hasOwn(priceList.equipment[item.item], value.material)) item.material = value.material;
-      if (armorTrims.armorParts.includes(item.item) && value.trim &&
+      if (item.material && typeof value.material === 'string' && Object.hasOwn(priceList.equipment[item.item], value.material)) item.material = value.material;
+      if (armorTrims.armorParts.includes(item.item) && isRecord(value.trim) &&
           armorTrims.patterns.some(({ id }) => id === value.trim.pattern)) {
         item.trim = { pattern: value.trim.pattern, material:
           armorTrims.materials.some(({ id }) => id === value.trim.material) ? value.trim.material : 'gold' };
@@ -129,8 +143,9 @@ function readDraft() {
       if (typeof value.id === 'string' && /^[a-zA-Z0-9-]{1,64}$/.test(value.id) &&
           !draft.items.some((existing) => existing.id === value.id)) item.id = value.id;
       if (Number.isSafeInteger(value.quantity) && value.quantity > 0) item.quantity = value.quantity;
-      for (const choice of Array.isArray(value.choices) ? value.choices : []) {
-        const entry = byId.get(choice?.id);
+      for (const choice of Array.isArray(value.choices) ? value.choices.slice(0, catalog.length) : []) {
+        if (!isRecord(choice) || typeof choice.id !== 'string') continue;
+        const entry = byId.get(choice.id);
         if (!entry || !fits(entry, item.item) || conflictingChoices(entry, item.choices).length ||
             item.choices.some(({ id }) => id === entry.id)) continue;
         const level = Number.isInteger(choice.level) ? Math.max(1, Math.min(entry.maxLevel, choice.level)) : 1;
@@ -265,7 +280,14 @@ function notify(message) {
 
 function equipmentSprite(item) {
   if (item === 'spear') return '<span class="equipment-sprite spear-sprite" aria-hidden="true"></span>';
-  return `<span class="equipment-sprite" style="background-position:${spritePositions.get(item)}" aria-hidden="true"></span>`;
+  return `<span class="equipment-sprite" data-sprite="${item}" aria-hidden="true"></span>`;
+}
+
+function styleEquipmentSprites(container) {
+  container.querySelectorAll('[data-sprite]').forEach((node) => {
+    const position = spritePositions.get(node.dataset.sprite);
+    if (position) node.style.backgroundPosition = position;
+  });
 }
 
 function renderEquipment() {
@@ -276,6 +298,7 @@ function renderEquipment() {
       ${equipmentSprite(item)}<span>${name}</span>${added ? `<span class="equipment-added" aria-hidden="true">${icon('check')}</span>` : ''}
     </button>`;
   }).join('');
+  styleEquipmentSprites($('equipment-grid'));
 }
 
 const bookImage = '<img class="book-sprite" src="assets/starforged-book.png" alt="" width="64" height="64">';
@@ -294,13 +317,13 @@ function renderCard(entry) {
         <span class="book-slot">${bookImage}</span>
         <span class="card-names">
           <span id="name-${entry.id}" class="card-title${curse ? ' curse-title' : ''}">
-            ${entry.title} <span class="enchant-level" title="等級上限 ${roman[entry.maxLevel]}">${roman[displayedLevel]}</span>
+            ${escapeHTML(entry.title)} <span class="enchant-level" title="等級上限 ${roman[entry.maxLevel]}">${roman[displayedLevel]}</span>
           </span>
-          <span class="english-name" lang="en">${entry.name}</span>
+          <span class="english-name" lang="en">${escapeHTML(entry.name)}</span>
         </span>
         ${added ? `<span class="selection-mark" aria-hidden="true">${icon('check')}</span>` : ''}
       </span>
-      <span id="effect-${entry.id}" class="card-description">${entry.description}</span>
+      <span id="effect-${entry.id}" class="card-description">${escapeHTML(entry.description)}</span>
       <span class="card-price">${formatMoney(price)}</span>
     </button>
   </article>`;
@@ -309,7 +332,7 @@ function renderCard(entry) {
 function renderCatalog() {
   clearConflictFeedback();
   const item = recipe.item;
-  const search = $('search').value.trim().toLowerCase();
+  const search = $('search').value.slice(0, maxSearchLength).trim().toLowerCase();
   const words = search.split(/\s+/).filter(Boolean);
   const description = $('catalog-description');
   description.hidden = !item;
@@ -343,12 +366,12 @@ function renderSelectedRow(choice, item) {
     `<option value="${value}"${value === level ? ' selected' : ''}${offeredLevels.includes(value) ? '' : ' disabled'}>${roman[value]}${offeredLevels.includes(value) ? '' : '（未提供）'}</option>`
   ).join('');
   return `<div class="selected-row" data-chosen="${id}" data-choice-owner="${item.id}">${bookImage}
-    <div class="selected-name"><button type="button" class="text-button" data-details="${id}">${entry.title}</button>
-      <span class="selected-english" lang="en">${entry.name}</span>
+    <div class="selected-name"><button type="button" class="text-button" data-details="${id}">${escapeHTML(entry.title)}</button>
+      <span class="selected-english" lang="en">${escapeHTML(entry.name)}</span>
       <span data-choice-price="${id}">${formatMoney(enchantmentPrice(choice))}</span>
-      <span class="selected-description">${entry.description}</span></div>
-    <select data-level="${id}" aria-label="${itemName(item)}的${entry.title}等級"${levels.length === 1 ? ' disabled' : ''}>${options}</select>
-    <button type="button" class="icon-button" data-remove="${id}" aria-label="移除${entry.title}">${icon('close')}</button>
+      <span class="selected-description">${escapeHTML(entry.description)}</span></div>
+    <select data-level="${id}" aria-label="${escapeHTML(itemName(item))}的${escapeHTML(entry.title)}等級"${levels.length === 1 ? ' disabled' : ''}>${options}</select>
+    <button type="button" class="icon-button" data-remove="${id}" aria-label="移除${escapeHTML(entry.title)}">${icon('close')}</button>
   </div>`;
 }
 
@@ -368,8 +391,8 @@ function selectedTrim(item) {
   if (!item.trim) return '<p class="item-trim">紋樣模板：未套用</p>';
   const pattern = armorTrims.patterns.find(({ id }) => id === item.trim.pattern).name;
   const material = armorTrims.materials.find(({ id }) => id === item.trim.material).name;
-  return `<div class="item-trim"><strong>紋樣模板：${pattern}</strong>
-    <span>紋樣材質：${material}</span><span>模板加工費：${formatMoney(trimPrice(item))}</span></div>`;
+  return `<div class="item-trim"><strong>紋樣模板：${escapeHTML(pattern)}</strong>
+    <span>紋樣材質：${escapeHTML(material)}</span><span>模板加工費：${formatMoney(trimPrice(item))}</span></div>`;
 }
 
 function renderBuilder() {
@@ -378,7 +401,7 @@ function renderBuilder() {
   const expanded = new Map([...container.querySelectorAll('[data-config-item]')].map((node) => [node.dataset.configItem, node.open]));
   container.innerHTML = order.items.length ? order.items.map((item, index) => {
     const active = item.id === order.activeId;
-    const name = itemName(item);
+    const name = escapeHTML(itemName(item));
     const cost = itemCosts(item);
     return `<section class="order-item${active ? ' active' : ''}" data-order-item="${item.id}">
       <div class="order-item-heading">
@@ -406,6 +429,7 @@ function renderBuilder() {
       <div class="item-subtotal"><span>小計</span><strong data-item-subtotal="${item.id}">${formatMoney(cost.subtotal)}</strong></div>
     </section>`;
   }).join('') : '<p class="builder-empty">選擇裝備加入清單。</p>';
+  styleEquipmentSprites(container);
   $('order-scroll').scrollTop = scrollTop;
   $('clear-recipe').hidden = order.items.length === 0;
   $('expand-all-items').disabled = order.items.length === 0;
@@ -445,8 +469,12 @@ function renderTrimEditor() {
   ).join('');
   $('trim-materials').innerHTML = armorTrims.materials.map((material) =>
     `<button type="button" class="trim-material" data-trim-material="${material.id}" aria-pressed="${recipe.trim?.material === material.id}"${!recipe.trim ? ' disabled' : ''}>
-      <span style="--trim-color:${material.color}" aria-hidden="true"></span>${material.name}</button>`
+      <span data-trim-color="${material.id}" aria-hidden="true"></span>${material.name}</button>`
   ).join('');
+  $('trim-materials').querySelectorAll('[data-trim-color]').forEach((node) => {
+    const color = armorTrims.materials.find(({ id }) => id === node.dataset.trimColor)?.color;
+    if (/^#[0-9a-f]{6}$/i.test(color)) node.style.setProperty('--trim-color', color);
+  });
   $('trim-price').hidden = !recipe.trim;
   $('trim-price').textContent = recipe.trim ? (trimPrice(recipe) === 0n ? '模板免費（0 維幣）' :
     trimPrice(recipe) === null ? '模板加工費待提供，預覽與選擇已啟用。' : `模板加工費：${formatMoney(trimPrice(recipe))}／件`) : '';
@@ -544,7 +572,7 @@ function finishGuide(status) {
 }
 
 function openDialog(title, subtitle, body, handlers = {}) {
-  dialog.innerHTML = `<div class="dialog-head"><div><h2 id="dialog-title">${title}</h2>${subtitle ? `<p>${subtitle}</p>` : ''}</div>
+  dialog.innerHTML = `<div class="dialog-head"><div><h2 id="dialog-title">${title}</h2>${subtitle ? `<p>${escapeHTML(subtitle)}</p>` : ''}</div>
     <button type="button" class="icon-button" data-dialog="close" aria-label="關閉" autofocus>${icon('close')}</button></div>
     <div class="dialog-body">${body}</div>`;
   dialogHandlers = handlers;
@@ -558,19 +586,20 @@ function equipmentNames(items) {
 
 function details(id, ownerId = recipe.id) {
   const entry = byId.get(id);
+  if (!entry) return;
   const item = order.items.find(({ id }) => id === ownerId);
   if (!item) return;
   const added = item.choices.some((choice) => choice.id === id);
   const conflicts = entry.conflicts.filter((name) => byName.has(name)).map((name) => byName.get(name).title);
   const subtitle = `${entry.name} · ${collections[entry.collection].name} · ${itemName(item)}`;
-  openDialog(`${entry.title} <span class="enchant-level">${roman[entry.maxLevel]}</span>`, subtitle, `
-    <p class="dialog-description">${entry.description}</p>
+  openDialog(`${escapeHTML(entry.title)} <span class="enchant-level">${roman[entry.maxLevel]}</span>`, subtitle, `
+    <p class="dialog-description">${escapeHTML(entry.description)}</p>
     <dl class="detail-properties">
       ${entry.category ? `<dt>分類</dt><dd>${categoryNames[entry.category]}</dd>` : ''}
       <dt>等級上限</dt><dd>${roman[entry.maxLevel]}</dd>
       <dt>權重</dt><dd>${entry.weight}</dd>
-      <dt>適用裝備</dt><dd>${equipmentNames([...new Set([...entry.primary, ...entry.secondary])])}</dd>
-      <dt>互斥附魔</dt><dd>${conflicts.length ? conflicts.join('、') : '—'}</dd>
+      <dt>適用裝備</dt><dd>${escapeHTML(equipmentNames([...new Set([...entry.primary, ...entry.secondary])]))}</dd>
+      <dt>互斥附魔</dt><dd>${conflicts.length ? escapeHTML(conflicts.join('、')) : '—'}</dd>
     </dl>
     <div class="dialog-actions">
       <button type="button" class="button button-primary" data-dialog="toggle">${icon(added ? 'close' : 'plus')}${added ? '從配方移除' : '加入配方'}</button>
@@ -680,7 +709,7 @@ function showConflictFeedback(entry, conflicts, item = recipe) {
 
 function toggleChoice(id, item = recipe) {
   const entry = byId.get(id);
-  if (!item.item || !fits(entry, item.item)) return;
+  if (!entry || !item.item || !fits(entry, item.item)) return;
   if (item.choices.some((choice) => choice.id === id)) {
     removeChoice(id, item);
     return;
@@ -731,6 +760,7 @@ function selectEquipment(item) {
     return;
   }
   if (existing) return activateItem(existing.id);
+  if (order.items.length >= maxOrderItems) return notify(`清單最多可加入 ${maxOrderItems} 件不同配置，同款物品請調整數量。`);
   const added = newItem(item);
   order.items.push(added);
   activateItem(added.id);
@@ -833,8 +863,10 @@ $('order-items').addEventListener('click', (event) => {
   }
   if (button.dataset.removeItem) removeItem(button.dataset.removeItem);
   if (button.dataset.duplicateItem) {
-    closeOrder();
     const original = order.items.find(({ id }) => id === button.dataset.duplicateItem);
+    if (!original) return;
+    if (order.items.length >= maxOrderItems) return notify(`清單最多可加入 ${maxOrderItems} 件不同配置，同款物品請調整數量。`);
+    closeOrder();
     const copy = newItem(original.item);
     copy.material = original.material;
     copy.trim = original.trim ? { ...original.trim } : null;
@@ -852,6 +884,7 @@ $('order-items').addEventListener('input', (event) => {
   const input = event.target;
   if (!input.dataset.quantity) return;
   const item = order.items.find(({ id }) => id === input.dataset.quantity);
+  if (!item) return;
   const quantity = Number(input.value);
   const valid = Number.isSafeInteger(quantity) && quantity > 0;
   input.setCustomValidity(valid ? '' : '數量請填正整數');
@@ -927,12 +960,13 @@ $('armor-material').addEventListener('change', (event) => {
 });
 $('trim-pattern').addEventListener('change', (event) => {
   if (!armorTrims.armorParts.includes(recipe.item)) return;
+  if (event.target.value && !armorTrims.patterns.some(({ id }) => id === event.target.value)) return;
   recipe.trim = event.target.value ? { pattern: event.target.value, material: recipe.trim?.material || 'gold' } : null;
   applyRecipeChange();
 });
 $('trim-materials').addEventListener('click', (event) => {
   const button = event.target.closest('[data-trim-material]');
-  if (!button || !recipe.trim) return;
+  if (!button || !recipe.trim || !armorTrims.materials.some(({ id }) => id === button.dataset.trimMaterial)) return;
   recipe.trim.material = button.dataset.trimMaterial;
   applyRecipeChange();
   $('trim-materials').querySelector(`[data-trim-material="${recipe.trim.material}"]`)?.focus({ preventScroll: true });

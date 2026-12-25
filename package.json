@@ -1,0 +1,15 @@
+{
+  "name": "astral-forge-industries",
+  "version": "1.0.0",
+  "private": true,
+  "description": "寰宇星鍛重工靜態裝備配置工具",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build-site.mjs",
+    "test:security": "node --test scripts/security.test.mjs",
+    "test:browser-security": "node scripts/browser-security-test.mjs",
+    "audit:dependencies": "node scripts/audit-dependencies.mjs"
+  },
+  "dependencies": { "three": "0.188.0" }
+}

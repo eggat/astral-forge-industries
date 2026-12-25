@@ -20,6 +20,7 @@ Minecraft 裝備、附魔與盔甲紋樣配置工具。
 需要 Node.js 24 或更新版本。在專案資料夾執行：
 
 ```sh
+node scripts/build-site.mjs
 node server.js
 ```
 
@@ -27,7 +28,23 @@ node server.js
 
 ## 發布
 
-GitHub Pages 使用 `main` 分支的根目錄發布；`.nojekyll` 讓靜態檔案直接提供服務。將網站更新提交並推送至 `main` 後，GitHub Pages 會重新部署。不需要額外的建置工具或伺服器。
+GitHub Pages 使用 `main` 分支的 `/docs` 發布。`docs/` 由白名單產生，只包含網頁、公開資料與素材，不包含本機伺服器、測試、PDF 或設定檔。不要直接修改 `docs/`。
+
+每次修改網站後，先重新產生公開檔案與 SRI 完整性資料，再驗證並提交來源檔及 `docs/`：
+
+```sh
+node scripts/build-site.mjs
+node --test scripts/security.test.mjs
+node scripts/audit-dependencies.mjs
+```
+
+上述指令使用 Node.js 內建功能，不需要先安裝 npm 套件。`package.json` 與鎖定檔用來追蹤實際隨站提供的 Three.js 版本，供相依套件安全警示使用。更新版本時，也必須核對並更新 `vendor/` 內的實際檔案、授權及 `vendor/dependencies.json`。
+
+網頁的 CSP 不允許行內腳本、行內樣式或對外連線；動態顏色透過 DOM 的 style 屬性設定。HTML 中的程式與樣式檔使用 SRI，修改這些檔案後務必重新執行建置指令，否則瀏覽器會拒絕不符的檔案。公開檔案清單維護於 `scripts/site-config.cjs` 與 `scripts/public-assets.json`。
+
+本機伺服器預設只綁定 `127.0.0.1`，並限制 Host、Origin、讀取方法、路徑及檔案類型。若明確需要區網服務，可設定 `HOST`，並以 `ALLOWED_HOSTS` 的逗號分隔清單指定允許的主機名稱。
+
+安全檢查範圍、驗證結果及部署限制見 [SECURITY.md](SECURITY.md)。
 
 價目表位於 `prices.js`。所有盔甲紋樣模板免費，可使用 10 種紋樣材質（不提供樹脂）；選用模板不會增加總額，也不會阻擋 TXT 匯出。
 
@@ -37,6 +54,7 @@ GitHub Pages 使用 `main` 分支的根目錄發布；`.nojekyll` 讓靜態檔�
 - [Minecraft Java Edition 26.4.1 資料及材質](https://github.com/misode/mcmeta)
 - Minecraft 材質權利屬於 Mojang AB／Microsoft，詳見 [素材說明](assets/minecraft/NOTICE.txt) 與 [Minecraft 使用準則](https://www.minecraft.net/en-us/usage-guidelines)。
 - Three.js 的授權保留於 [THREE-LICENSE.txt](vendor/THREE-LICENSE.txt)。
+- Noto Sans TC、Pixelify Sans 與 Barlow Condensed 字型隨站提供，SIL Open Font License 保留於 `assets/fonts/`；來源網址與校驗資料保留於 `vendor/dependencies.json`，瀏覽者不會連線到 Google Fonts。
 
 本專案為 Minecraft 社群工具，與 Mojang 或 Microsoft 無關。
 

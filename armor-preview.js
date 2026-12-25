@@ -270,7 +270,18 @@ function initialize() {
   }
 
   async function update(detail) {
-    const pieces = detail.pieces;
+    if (!detail || !Array.isArray(detail.pieces) || detail.pieces.length > 4) return;
+    const seen = new Set();
+    const pieces = [];
+    for (const piece of detail.pieces) {
+      if (!piece || !armorTrims.armorParts.includes(piece.item) || seen.has(piece.item) ||
+          !['diamond', 'netherite'].includes(piece.material) || piece.trim &&
+          (!armorTrims.patterns.some(({ id }) => id === piece.trim.pattern) ||
+           !armorTrims.materials.some(({ id }) => id === piece.trim.material))) return;
+      seen.add(piece.item);
+      pieces.push({ item: piece.item, material: piece.material, trim: piece.trim ?
+        { pattern: piece.trim.pattern, material: piece.trim.material } : null });
+    }
     const selection = JSON.stringify(pieces);
     if (selection === currentSelection) return;
     currentSelection = selection;

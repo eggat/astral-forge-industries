@@ -1,9 +1,16 @@
 * text=auto
 *.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
 *.html text eol=lf
 *.css text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
 *.svg text eol=lf
 *.png binary
+*.woff2 binary
 vendor/** -whitespace
+docs/vendor/** -whitespace
+assets/fonts/*-OFL.txt -whitespace
+docs/assets/fonts/*-OFL.txt -whitespace

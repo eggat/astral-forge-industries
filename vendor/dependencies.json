@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 1,
+  "three": {
+    "name": "three",
+    "ecosystem": "npm",
+    "version": "0.188.0",
+    "tarball": "https://registry.npmjs.org/three/-/three-0.188.0.tgz",
+    "integrity": "sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==",
+    "files": [
+      {
+        "file": "vendor/three.core.js",
+        "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
+      },
+      {
+        "file": "vendor/three.module.js",
+        "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+      },
+      {
+        "file": "vendor/THREE-LICENSE.txt",
+        "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    ]
+  },
+  "fonts": {
+    "css": {
+      "file": "assets/fonts.css",
+      "sha256": "537197531f06a00bbc7359fe2a03fc2620876de722cab9fde133d298eb754c3d"
+    },
+    "files": [
+      {
+        "file": "assets/fonts/barlowcondensed-2a84ba04cd814708.woff2",
+        "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuQ.woff2",
+        "sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8",
+        "bytes": 22444
+      },
+      {
+        "file": "assets/fonts/barlowcondensed-4f27cb617be4e0a7.woff2",
+        "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3nWuZEC.woff2",
+        "sha256": "6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2",
+        "bytes": 7636
+      },
+      {
+        "file": "assets/fonts/barlowcondensed-52b6c390ce642b7d.woff2",
+        "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3jWuZEC.woff2",
+        "sha256": "9d351bd9222bfab90f943850f8039aa73cdb40e0a6cfe4127308a48bef59d5f5",
+        "bytes": 14640
+      },
+      {
+        "file": "assets/fonts/barlowcondensed-808d8d26b49135ab.woff2",
+        "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2",
+        "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66",
+        "bytes": 22308
+      },
+      {
+        "file": "assets/fonts/barlowcondensed-8fbedc8e644362ec.woff2",
+        "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3nWuZEC.woff2",
+        "sha256": "5598861e729ef9e8e40996cc1a4dddafa72df5981205cc929b900524e8c58890",
+        "bytes": 7696
+      },
+      {
+        "file": "assets/fonts/barlowcondensed-9c9153ac33826481.woff2",
+        "url": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3jWuZEC.woff2",
+        "sha256": "aef7edf54f79a5329fbca9c065b56dcec3852c680d58cf89a9ef2db6940ca4b3",
+        "bytes": 14516
+      },
+      {
+        "file": "assets/fonts/notosanstc-01b8db92df85d0cb.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.81.woff2",
+        "sha256": "1a150ec2312381138818b912d56646aacf3928bf9ead9b2f7e7dbb9f14a46d21",
+        "bytes": 34020
+      },
+      {
+        "file": "assets/fonts/notosanstc-02855bb0569db7fe.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.108.woff2",
+        "sha256": "a8bc8a4dfae3e4786a72ec6bd54d053ffb9e2609008479668302a71a5cb5c069",
+        "bytes": 68572
+      },
+      {
+        "file": "assets/fonts/notosanstc-032bd04ad1913a6e.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.65.woff2",
+        "sha256": "9387fea46c7324d4848cf259f78efde050d672007a7699744436f589d883e1e6",
+        "bytes": 54012
+      },
+      {
+        "file": "assets/fonts/notosanstc-04f1c5311c094379.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.33.woff2",
+        "sha256": "326baed1ec97c92ee1eaf6021d2a68f5b986b804d5d72c2137f7c108bcecba0d",
+        "bytes": 44476
+      },
+      {
+        "file": "assets/fonts/notosanstc-0533655129b71432.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.96.woff2",
+        "sha256": "56611d848f44a92476ccb8781af3d43fbb2900dc87209299f245d04ec8dd24d9",
+        "bytes": 3572
+      },
+      {
+        "file": "assets/fonts/notosanstc-05810f3942f22543.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.38.woff2",
+        "sha256": "6c6b0117a1020f2a6670f5da96c6c43d29926db6ad190fc893bd9a11a27e7d46",
+        "bytes": 20940
+      },
+      {
+        "file": "assets/fonts/notosanstc-082fce40074bdc87.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.53.woff2",
+        "sha256": "42a440a7c25ccd18db399db1712d97a6a4ba7bbc4243056e3230fea9711a2f48",
+        "bytes": 40540
+      },
+      {
+        "file": "assets/fonts/notosanstc-105ffbac0d33a8a7.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.11.woff2",
+        "sha256": "f0528779b2b46349960446692940dc1db4c19e2e8993f61209509346afebf642",
+        "bytes": 14300
+      },
+      {
+        "file": "assets/fonts/notosanstc-121a2eaae0ca9c83.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.36.woff2",
+        "sha256": "88be081caedef7e870b5cb78ceecde6f852ee425631cee910ba12595f64419ea",
+        "bytes": 43784
+      },
+      {
+        "file": "assets/fonts/notosanstc-145b4e0d2657949a.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.106.woff2",
+        "sha256": "52389083c0cb10b5dc929e84930e3aebcae3da09aa59d721ce39bfc09f98e4c2",
+        "bytes": 63128
+      },
+      {
+        "file": "assets/fonts/notosanstc-1617d8b874ead435.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.46.woff2",
+        "sha256": "9a94e55f634e8ffee37fa17c3850ec2267ebda2305b7218f753d163d3e1f499b",
+        "bytes": 43580
+      },
+      {
+        "file": "assets/fonts/notosanstc-254910efa96fcb50.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.89.woff2",
+        "sha256": "0d20e6fd4e4e6b971683454457021ecb7fa9c50d556a20ef03bac14d9e5a3dd4",
+        "bytes": 36704
+      },
+      {
+        "file": "assets/fonts/notosanstc-279f07db5b5b6f66.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.4.woff2",
+        "sha256": "ecede38f43c38ee2b436ff9a6571b0c32a24c55560fa28f06b61b2e04bbb1165",
+        "bytes": 8880
+      },
+      {
+        "file": "assets/fonts/notosanstc-27a28c2c2b991d3e.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.119.woff2",
+        "sha256": "bc646cb3adcf00c25fe385d7d5379406c7b914b56f7008d81a3f93b9aef159d7",
+        "bytes": 74096
+      },
+      {
+        "file": "assets/fonts/notosanstc-2a04cd3e07230388.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.111.woff2",
+        "sha256": "abae95e3826f978b0978a2ab95ad5950083d622b0062015cd35a59bad9b57afa",
+        "bytes": 72816
+      },
+      {
+        "file": "assets/fonts/notosanstc-2aa5a43c629b7cf4.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.68.woff2",
+        "sha256": "f0a253a9bdb4843e3f15371d4b00031f87fa89949a2485aded714bfcab2976cc",
+        "bytes": 33104
+      },
+      {
+        "file": "assets/fonts/notosanstc-2f9fa4a3082bf3dd.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.12.woff2",
+        "sha256": "49cabbad3eb1f64e4d9c8bde5b88ed93f3bb9bd4ceee2f8864a66a57a917b73c",
+        "bytes": 9548
+      },
+      {
+        "file": "assets/fonts/notosanstc-2fe966a2ee370649.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.92.woff2",
+        "sha256": "3b813fe4b8c5d434e3e58209d146220e5fb2997dffd55f4b2939ff27a2bbade3",
+        "bytes": 7516
+      },
+      {
+        "file": "assets/fonts/notosanstc-310bf00868e548df.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.54.woff2",
+        "sha256": "66d434f0ae9097969fbe53aed5d2b00c09688b744144af26d6393de7cbb8aba0",
+        "bytes": 35620
+      },
+      {
+        "file": "assets/fonts/notosanstc-313729eba3e6cdea.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.123.woff2",
+        "sha256": "a37c636cdd34e8722012a074342a6e4b4d3f0ee6ebc0653353b77466877a22aa",
+        "bytes": 36328
+      },
+      {
+        "file": "assets/fonts/notosanstc-33582f1378cd10bf.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9i1OCEK.woff2",
+        "sha256": "ab0e8e76a5f721db5e7a0a673e821b129470976f84b60d212686b428dbd2f3b5",
+        "bytes": 24860
+      },
+      {
+        "file": "assets/fonts/notosanstc-33aa319c61b6ad90.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.31.woff2",
+        "sha256": "c486db9be5cca4a8174766a32c777d908ddc9c680e99138199039444d2c4fffc",
+        "bytes": 26548
+      },
+      {
+        "file": "assets/fonts/notosanstc-36cade51120aeb11.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.51.woff2",
+        "sha256": "0ed01e2146232fa54c4b60b827d45044fede55c7866a7803ec0ee706849f6a16",
+        "bytes": 42320
+      },
+      {
+        "file": "assets/fonts/notosanstc-36fbf117b5fe924a.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.70.woff2",
+        "sha256": "ff31f68ea61f3e28bf9fe0799159a98ab1e490125adb8ed1be43df4b672ffcf6",
+        "bytes": 48752
+      },
+      {
+        "file": "assets/fonts/notosanstc-3b50d85c58cc563e.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.72.woff2",
+        "sha256": "f6f2ded38ea2b042c8370555fe03a3038b3fa522d21cd9ee3aa5d0f6a08915f5",
+        "bytes": 34776
+      },
+      {
+        "file": "assets/fonts/notosanstc-3d1dcc388bb224fc.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.90.woff2",
+        "sha256": "3602d527734568a2ad44e5e3c9ac42fe8390e44e0ccc21213d2da2befb89038c",
+        "bytes": 12132
+      },
+      {
+        "file": "assets/fonts/notosanstc-46fcbaad38dbfb86.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.10.woff2",
+        "sha256": "eebfd4ca29167c424d7c7d5bf7aa8a826549fba2d681ba2935f40c2347a808f3",
+        "bytes": 15328
+      },
+      {
+        "file": "assets/fonts/notosanstc-48051c9f0b7acbb0.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.25.woff2",
+        "sha256": "b6468632a982f10a396097737e223f16a164158a26dae8d8515803d1c5a0a2f9",
+        "bytes": 43296
+      },
+      {
+        "file": "assets/fonts/notosanstc-4c1912033f99d6cb.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.94.woff2",
+        "sha256": "b9845afe4397f2da8de8542a857e601a34a674ed08809071691e96c44cc1f56d",
+        "bytes": 9292
+      },
+      {
+        "file": "assets/fonts/notosanstc-4d91de2746c6024b.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.56.woff2",
+        "sha256": "c0d46806506b8ec52d5c110bd99a8aee3356d6c523dd51a9dbb85728c489acd1",
+        "bytes": 42312
+      },
+      {
+        "file": "assets/fonts/notosanstc-509d676c0e22c124.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.120.woff2",
+        "sha256": "c3a3f199038b1f5e3291b5dc8a735c42b92443f0746d94ae9350d4ff01459e1a",
+        "bytes": 71436
+      },
+      {
+        "file": "assets/fonts/notosanstc-525d3733dde6ce02.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.67.woff2",
+        "sha256": "f91edeb30fc645ce0bc55c2f16df909d4e63082778a5e4b7de81b0f44e6fa4f9",
+        "bytes": 38292
+      },
+      {
+        "file": "assets/fonts/notosanstc-53e9d8a713a92c6b.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.69.woff2",
+        "sha256": "296dbb017d008e68db19b0f4c78129115e5c8ecabb0b2c0f7ca5a673893b565c",
+        "bytes": 35240
+      },
+      {
+        "file": "assets/fonts/notosanstc-53e9e79f987b8082.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.0.woff2",
+        "sha256": "6c02ade36f32d2cd4d1ca5c571d9060c946e8ea52be9645fcbd5ee3bfc07603a",
+        "bytes": 24640
+      },
+      {
+        "file": "assets/fonts/notosanstc-54120de309aa50bf.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.80.woff2",
+        "sha256": "1a86ca2076d65ff35bc1bd876b12a25fd2b694e67bd3d6e9941f1d683b39073a",
+        "bytes": 39580
+      },
+      {
+        "file": "assets/fonts/notosanstc-554c68897e9819c0.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.43.woff2",
+        "sha256": "5ac667848284ce3450b7373a930f9833d00b8551134af3bebe571a3c038bd56b",
+        "bytes": 49836
+      },
+      {
+        "file": "assets/fonts/notosanstc-55c3be4e828a9621.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.112.woff2",
+        "sha256": "2f4eae1564547c8c6e7d98c99cdf9030a8818919044fbb12cb310fff6b87e962",
+        "bytes": 72412
+      },
+      {
+        "file": "assets/fonts/notosanstc-562e9d073c4ddd36.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9i1NyEKM_Y.woff2",
+        "sha256": "b03b6554ea3075239368c128196861b8fbc6d3ae8b3d08a2ef28b74846b5a2c5",
+        "bytes": 8964
+      },
+      {
+        "file": "assets/fonts/notosanstc-57ac183e555f99b1.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.85.woff2",
+        "sha256": "b4d3f257df642b398a54e4b6d7dc258ef4b7845d5217cf921addc8c2e497e336",
+        "bytes": 31244
+      },
+      {
+        "file": "assets/fonts/notosanstc-58ae7f63607f4177.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.117.woff2",
+        "sha256": "6e5488052f51942126a739cb06b5857137bf228af36ce2efeb5fe54ca89f7ee1",
+        "bytes": 71280
+      },
+      {
+        "file": "assets/fonts/notosanstc-5a101e2f852993f2.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.30.woff2",
+        "sha256": "234f5abd49775a931a8510085895c965a52c42574913999971e20c8107a058ac",
+        "bytes": 22768
+      },
+      {
+        "file": "assets/fonts/notosanstc-5a886e1f90cb62d5.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.35.woff2",
+        "sha256": "5cff39b472ccbb34eb7c97ab695f34b60425763ccd4e966c3584d5985e374f8c",
+        "bytes": 35508
+      },
+      {
+        "file": "assets/fonts/notosanstc-5e64485e4c3fb37a.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.60.woff2",
+        "sha256": "6b975089993f845c713721afde6d64598443dbb4d4933ef45d4b538fd1e72b93",
+        "bytes": 49756
+      },
+      {
+        "file": "assets/fonts/notosanstc-5fa24c21b158913c.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9i1NiEKM_Y.woff2",
+        "sha256": "72d2f215ff5764c0cdf6c0f7d8167020aabea565a333bdb37f334d81f2036d21",
+        "bytes": 8172
+      },
+      {
+        "file": "assets/fonts/notosanstc-64740bdb41acc412.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.84.woff2",
+        "sha256": "d8c6ae8d760fb0dc9e3ae738ec39d7f59c4fd8a20bdc7df24fbfd19d2139b272",
+        "bytes": 26952
+      },
+      {
+        "file": "assets/fonts/notosanstc-667addaf39640f22.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.87.woff2",
+        "sha256": "a91699833e572f444396fd01c22911d96217a9985836a01012afdbcaa76919e0",
+        "bytes": 29436
+      },
+      {
+        "file": "assets/fonts/notosanstc-69968ed743b6f27b.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.34.woff2",
+        "sha256": "0cdb041a2cec515317a2712fed379e754ac64d255a666d0ee20bf1939d716cfb",
+        "bytes": 43728
+      },
+      {
+        "file": "assets/fonts/notosanstc-6aa289d5f0dee8aa.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.55.woff2",
+        "sha256": "a28f661f37a88c395ddf477a0a0f70ad91164bdfbb0226b0bb2dfd9c93e9ee8a",
+        "bytes": 44020
+      },
+      {
+        "file": "assets/fonts/notosanstc-713bd1932a52a43c.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.71.woff2",
+        "sha256": "66e6ad9edbcf1949083573c70c505ca3ceb5ad6a16ffb70c701388db207c8970",
+        "bytes": 34240
+      },
+      {
+        "file": "assets/fonts/notosanstc-7282a304080b0160.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.110.woff2",
+        "sha256": "9b7e654129ab88f7ee94e02818fb5eb5f8989132cf11c6416d5b9dbf296df09f",
+        "bytes": 72236
+      },
+      {
+        "file": "assets/fonts/notosanstc-73f0c83a65a4ca0a.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.86.woff2",
+        "sha256": "b660b94ffdee1a2391c2624c6f986e600cc0a2f9246bc1d9703772f82dec7f03",
+        "bytes": 42960
+      },
+      {
+        "file": "assets/fonts/notosanstc-74d6b3da5739605c.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.50.woff2",
+        "sha256": "5517719fef79c98311b0891ddc4843cda2de11155fa62c53fdf96be1c492b871",
+        "bytes": 54868
+      },
+      {
+        "file": "assets/fonts/notosanstc-7ee392d43777e27c.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.64.woff2",
+        "sha256": "2ddb05cd176cc897c761da4d5c85f318a392bd48f5c939f41f3c0ea69bd364e3",
+        "bytes": 37204
+      },
+      {
+        "file": "assets/fonts/notosanstc-8493266f5318f5d7.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.26.woff2",
+        "sha256": "088cd1f52afad19783795550b3e1f7638d0de532052114a8a9e07855b68b6636",
+        "bytes": 42676
+      },
+      {
+        "file": "assets/fonts/notosanstc-84f68518b8e22723.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.52.woff2",
+        "sha256": "a280f30b51ac3596982009fe2ecfb3e56491a6b51406ff6f036f908ed7e152dd",
+        "bytes": 43540
+      },
+      {
+        "file": "assets/fonts/notosanstc-878eff90afb54d96.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.115.woff2",
+        "sha256": "ac5ae500abac5300c2f4ca3b3d3099b95f08ae621ad4b3cfd9070ec05d14ce99",
+        "bytes": 74692
+      },
+      {
+        "file": "assets/fonts/notosanstc-891212126cd92c6d.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.76.woff2",
+        "sha256": "09328e751aa3c6061d732650474a714471887eca6e24c3b07319263725c47872",
+        "bytes": 37660
+      },
+      {
+        "file": "assets/fonts/notosanstc-8a5f2b8a7e978714.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.39.woff2",
+        "sha256": "2b1cbdfa0990978d83c9ffe1d61534b2d68cf3b8e2d9581e6e3915a22e42136d",
+        "bytes": 41620
+      },
+      {
+        "file": "assets/fonts/notosanstc-8d63cdbe9c811c8b.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.1.woff2",
+        "sha256": "d457693e96ab1dcfc36686344764b972c6652d9acfee44b2387be23fc596cf7a",
+        "bytes": 44496
+      },
+      {
+        "file": "assets/fonts/notosanstc-957785631a49370b.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.109.woff2",
+        "sha256": "01d7f4274d5b7028052fa63794a3797825604adbd5b51999fdc6b921998991d1",
+        "bytes": 67952
+      },
+      {
+        "file": "assets/fonts/notosanstc-961f61644e2d452f.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.29.woff2",
+        "sha256": "0c9d3f4aaae85670ef963ff19ddd0869f5df98b97f20ded0b2a2df4360e9c97a",
+        "bytes": 43488
+      },
+      {
+        "file": "assets/fonts/notosanstc-97f425e42d6d5272.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.93.woff2",
+        "sha256": "b917262e9496b3bc21467bd640035308023de4bc86ec87539633be98537c2743",
+        "bytes": 10532
+      },
+      {
+        "file": "assets/fonts/notosanstc-987d3b232cc79a53.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.32.woff2",
+        "sha256": "d1f65a3e26e0cf75bf1540ecad280eff5c71f9e7a186add374a353225eab18e5",
+        "bytes": 52044
+      },
+      {
+        "file": "assets/fonts/notosanstc-9acb38a64bf92080.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.40.woff2",
+        "sha256": "0238395c06a1445bd6de04ca46805330769019211854918ff2511f24909d7c65",
+        "bytes": 49160
+      },
+      {
+        "file": "assets/fonts/notosanstc-a4d9e47cccc49d55.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.49.woff2",
+        "sha256": "3b751524c75e785fe22a849afb69e9ea0c8285efddf90aaf728507ad29758f4e",
+        "bytes": 56800
+      },
+      {
+        "file": "assets/fonts/notosanstc-a5522a170fc7b562.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.37.woff2",
+        "sha256": "9f28103cc9df09b63e982d84697a28022d6febaf0edf79666c34bb9c4029330e",
+        "bytes": 30540
+      },
+      {
+        "file": "assets/fonts/notosanstc-a5ddb8a96e064335.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.73.woff2",
+        "sha256": "990c9a6dac4bf31746b5309579f4c9499aabd8557c97e9d2a519185933d2f5be",
+        "bytes": 45012
+      },
+      {
+        "file": "assets/fonts/notosanstc-a76d3cde66f3c83d.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.107.woff2",
+        "sha256": "1e8cef5ded9ee0e4dbd99329a02b1648334e576e619277e576dbc13616a8b99a",
+        "bytes": 70104
+      },
+      {
+        "file": "assets/fonts/notosanstc-a7f733a430ce2b83.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.88.woff2",
+        "sha256": "22a61580361ee1d7fe2b16009ee7be2209e3396073c98312d65d66a542d146a8",
+        "bytes": 18784
+      },
+      {
+        "file": "assets/fonts/notosanstc-abd32b0e9aa097e1.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.79.woff2",
+        "sha256": "9682a7b585e3f5981fe2782fa131d2b97f1170f6f35b3904129fc03d5c6d35ce",
+        "bytes": 35796
+      },
+      {
+        "file": "assets/fonts/notosanstc-abfd1e8b1535f142.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.122.woff2",
+        "sha256": "60fb3c9aa8191f17e22e412909677d94e451016ed848db090b5bbaf4f93ed64b",
+        "bytes": 60092
+      },
+      {
+        "file": "assets/fonts/notosanstc-ac1e8b719293bb25.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.105.woff2",
+        "sha256": "15a3289663ef298196ff7d89999cb089166c81861378f106f23f5b3ab0da263a",
+        "bytes": 62408
+      },
+      {
+        "file": "assets/fonts/notosanstc-b1bf3af5b52ac7fe.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.101.woff2",
+        "sha256": "ea0552a02bc1f5e3a28222fc865ea76c4b303f2e1d1dcec7cb6ad405ac28a192",
+        "bytes": 1560
+      },
+      {
+        "file": "assets/fonts/notosanstc-b2a55d6a76ff6048.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.118.woff2",
+        "sha256": "1c4a603f3e81bc14bd358c0cb0450a660e8ce219acc6a6aa3212bc717cfb47e4",
+        "bytes": 84968
+      },
+      {
+        "file": "assets/fonts/notosanstc-b58ce756c00a2ba6.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.113.woff2",
+        "sha256": "0e85e4c6e63427b665853ddc5fb776701e2468f871714ebe06e59b2d2782ffce",
+        "bytes": 71712
+      },
+      {
+        "file": "assets/fonts/notosanstc-b5c753ec745ee461.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.24.woff2",
+        "sha256": "3b6dc765d038d51dc2af8c8f893de4360c97d6ddd8b133bbf4073fa4734cc32c",
+        "bytes": 52936
+      },
+      {
+        "file": "assets/fonts/notosanstc-b6fff2204ffbf48d.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.2.woff2",
+        "sha256": "9094e9e133cb9478ca5ca7dcbc23e45f16e7975d185cc1918c14564dbc4c3930",
+        "bytes": 24460
+      },
+      {
+        "file": "assets/fonts/notosanstc-b7efd12cbb3b8fd0.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.44.woff2",
+        "sha256": "ed069b810c60b76031f8dfb42451ca4f464181c301c4a8b3e9a3c9b287cf46c7",
+        "bytes": 39108
+      },
+      {
+        "file": "assets/fonts/notosanstc-bb5fe64fe107b36e.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.45.woff2",
+        "sha256": "b1f653b66b76b580fb1b6b47e47a7a821002b4fe32b2e59ff8b3d5f0048a01b6",
+        "bytes": 29284
+      },
+      {
+        "file": "assets/fonts/notosanstc-be712574717f5315.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.66.woff2",
+        "sha256": "004fb3bf3d2b2a1ac1451d6d3000899ec3714e7ac83669f850c13fa3dbf2fe51",
+        "bytes": 45264
+      },
+      {
+        "file": "assets/fonts/notosanstc-c22212e0d0b64204.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9i1PCEKM_Y.woff2",
+        "sha256": "ac7ee765809e6557601d66a92c02b4cdab707b6067822a4b14769fa37601431b",
+        "bytes": 9912
+      },
+      {
+        "file": "assets/fonts/notosanstc-c6cddf6c54720481.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.91.woff2",
+        "sha256": "5dea5d7c90e9a878ee23a896523e7222a5b315e10e79c9c145c353b66dd48c1c",
+        "bytes": 5756
+      },
+      {
+        "file": "assets/fonts/notosanstc-c7201fa7d11350e4.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.47.woff2",
+        "sha256": "2f07826edf58aa3c5b3252fd0b492a5db718bc2277595e877f74a3922e522727",
+        "bytes": 40040
+      },
+      {
+        "file": "assets/fonts/notosanstc-c9f1921aa78d0a6f.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.57.woff2",
+        "sha256": "a894d743d810bd696de0152315d8f0fc072c0eb8d4ec1148417546c29421075c",
+        "bytes": 40136
+      },
+      {
+        "file": "assets/fonts/notosanstc-cb812637dde568b1.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.41.woff2",
+        "sha256": "1cd9285d4c99e780206f27e2f79db148d060df22808184a058e1229a69e42c25",
+        "bytes": 50816
+      },
+      {
+        "file": "assets/fonts/notosanstc-d5bd83e8a2f78b6a.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.82.woff2",
+        "sha256": "50205076f92c6c6b9f036baa6122940d94a90e3b955636212e2347d6eeee7704",
+        "bytes": 41004
+      },
+      {
+        "file": "assets/fonts/notosanstc-d69fa79e97c3651e.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.28.woff2",
+        "sha256": "426ae2261dded173e816962b2fa52f8d2ab7a4027abfeb51f72ae1b07ba83a1a",
+        "bytes": 37672
+      },
+      {
+        "file": "assets/fonts/notosanstc-d752d4d9aa1edc7c.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.78.woff2",
+        "sha256": "e90f057942f083207de756e3b8ab5bb266bdfa2f6852cb17190e5c4538d0a3f1",
+        "bytes": 50612
+      },
+      {
+        "file": "assets/fonts/notosanstc-d7677bdcb59b9d98.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.103.woff2",
+        "sha256": "9a34f46cd87f8c3aa6c7164eecd40c18180642c3b9e1dc7083c24455d5174a9a",
+        "bytes": 7452
+      },
+      {
+        "file": "assets/fonts/notosanstc-d7d21f44bb87f2c7.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.62.woff2",
+        "sha256": "58f630fa8bf9aea0e525364976eaaecfbc9479b593dd5e19d298173bb664fdc9",
+        "bytes": 42944
+      },
+      {
+        "file": "assets/fonts/notosanstc-d986f50ece88b8a4.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.58.woff2",
+        "sha256": "ff4d786d68227cc68998e93ffe2b13acfa4357737106f77cff157c0514f49fa7",
+        "bytes": 42232
+      },
+      {
+        "file": "assets/fonts/notosanstc-db36f799a0e92d35.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.116.woff2",
+        "sha256": "0a7164a350c89cbb4c6d93603635f716ea45b0c7e44bc36de61929fe8a9d1e5d",
+        "bytes": 73280
+      },
+      {
+        "file": "assets/fonts/notosanstc-df0c2663037a230c.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.102.woff2",
+        "sha256": "a094bf63505a81bdc7ec8aa96ad14a74ae2b3c7f8ef4754d4ff0f5358acfea57",
+        "bytes": 2600
+      },
+      {
+        "file": "assets/fonts/notosanstc-e0be66997422c677.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.83.woff2",
+        "sha256": "9eb7dc0620859909e6590521f6e0dae5745735ee0f43eb5d999c35a87c00eb1c",
+        "bytes": 27948
+      },
+      {
+        "file": "assets/fonts/notosanstc-e3dde0fab3ad7e6b.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.48.woff2",
+        "sha256": "b05c43b9fbc824d1cf0f65792178c5adef0fed538599db18871bae49091cb6ca",
+        "bytes": 20992
+      },
+      {
+        "file": "assets/fonts/notosanstc-e5cdef58ba4eefad.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.61.woff2",
+        "sha256": "f8d8a533c5680c350e2d460f002fc9426942b550f16fc2a8873079e6a46962b8",
+        "bytes": 51180
+      },
+      {
+        "file": "assets/fonts/notosanstc-e85966a8e14d2db1.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.95.woff2",
+        "sha256": "2dda6ce387eef98b8582558f9cbb3e08a5d928e61d9643a761b2f705b36993c9",
+        "bytes": 8844
+      },
+      {
+        "file": "assets/fonts/notosanstc-eac6dce59a8cac2e.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.121.woff2",
+        "sha256": "44597d9384000cefb7f5422b2b57e702c68ff7a0a7e88af5a92d883a78e75b5b",
+        "bytes": 65220
+      },
+      {
+        "file": "assets/fonts/notosanstc-eb335a1cd76ed8fd.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.42.woff2",
+        "sha256": "790e83a902f6b90cf54bfb0830aa3c23f6f5b4841e1ee0c6a4cf981529f32901",
+        "bytes": 43848
+      },
+      {
+        "file": "assets/fonts/notosanstc-ee89d134d1e4f7dc.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.75.woff2",
+        "sha256": "816dbef3671ea13a22635f4b9719f07ba6221ee2fa9c0ebab34f31d64caf0394",
+        "bytes": 37492
+      },
+      {
+        "file": "assets/fonts/notosanstc-f05dca8ac159e0bc.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.23.woff2",
+        "sha256": "c8ce7e021739e994f93f966a0b494afd55f16c73c870bfb4cd04aa97456deed5",
+        "bytes": 29064
+      },
+      {
+        "file": "assets/fonts/notosanstc-f447f6bbfa04b402.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.63.woff2",
+        "sha256": "4ddf5cf6479c0768c2a73e4e3cf1c1f1d306127d947f65352290d4486a8e1fa1",
+        "bytes": 32692
+      },
+      {
+        "file": "assets/fonts/notosanstc-f691e4b97b830436.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.114.woff2",
+        "sha256": "c6e3ff02c4731e75690733704fd98cf221fb6b30a7771609da43540f2cbf4951",
+        "bytes": 79112
+      },
+      {
+        "file": "assets/fonts/notosanstc-f78203b632b42605.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.74.woff2",
+        "sha256": "4ba7c9e1e0f92416f8cbdf4f32ece2d85ea5739075ba02db111ad789be8eb1bf",
+        "bytes": 30748
+      },
+      {
+        "file": "assets/fonts/notosanstc-f91e214fc049b8ec.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.59.woff2",
+        "sha256": "b488365d2c1f4185c93a9acdcf49ac23b70a8e26e98e16f8b1cfe43c81add70e",
+        "bytes": 47696
+      },
+      {
+        "file": "assets/fonts/notosanstc-fa440b0ba549cb5c.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.77.woff2",
+        "sha256": "2e6df54804b12401ca46e3c70d3f2427daa8b8bfca192897af7503361af6e2da",
+        "bytes": 27496
+      },
+      {
+        "file": "assets/fonts/notosanstc-fabccfc885c4e264.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.27.woff2",
+        "sha256": "314f0610f39d77be6a575d3555a8ea8752a8e43e44c6289e8bc7816bd6db38a2",
+        "bytes": 40484
+      },
+      {
+        "file": "assets/fonts/notosanstc-fe9bae982097da07.woff2",
+        "url": "https://fonts.gstatic.com/s/notosanstc/v40/-nF7OG829Oofr2wohFbTp9iFOkMQAewlpbGXhhyYs0QF3kPVyLylzU95vTq1Ltj5xQez1g.104.woff2",
+        "sha256": "978066722e0ac2678fa92b638e31c1fa5e241cd6fe4a93bbad74a2bb8a617edf",
+        "bytes": 62948
+      },
+      {
+        "file": "assets/fonts/pixelifysans-1d207dbcfb2abd9e.woff2",
+        "url": "https://fonts.gstatic.com/s/pixelifysans/v3/CHylV-3HFUT7aC4iv1TxGDR9JnMEi1lR.woff2",
+        "sha256": "0afa0101fd8c5892b1661f7561564c98f0aa13ef2d6609809d477820c4bc6c89",
+        "bytes": 8208
+      },
+      {
+        "file": "assets/fonts/pixelifysans-79551dc1202e43ee.woff2",
+        "url": "https://fonts.gstatic.com/s/pixelifysans/v3/CHylV-3HFUT7aC4iv1TxGDR9JnkEi1lR.woff2",
+        "sha256": "a9101c1c351ac29a794b88679caced6062f453fcab9c031ffd84074896f886e9",
+        "bytes": 5064
+      },
+      {
+        "file": "assets/fonts/pixelifysans-89b4e03c45e92893.woff2",
+        "url": "https://fonts.gstatic.com/s/pixelifysans/v3/CHylV-3HFUT7aC4iv1TxGDR9Jn0Eiw.woff2",
+        "sha256": "4a5633a0c9c1b73abd133a56d3716c2d8df2ed03cb987346f72194aeb224f382",
+        "bytes": 12016
+      }
+    ],
+    "licenses": [
+      {
+        "file": "assets/fonts/barlowcondensed-OFL.txt",
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/OFL.txt",
+        "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+      },
+      {
+        "file": "assets/fonts/notosanstc-OFL.txt",
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/OFL.txt",
+        "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+      },
+      {
+        "file": "assets/fonts/pixelifysans-OFL.txt",
+        "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/pixelifysans/OFL.txt",
+        "sha256": "921ba087e40693958a9b2519d489b8872a894a6f5b1a9bfae37639146c1effe9"
+      }
+    ]
+  },
+  "textLineEndings": "LF"
+}

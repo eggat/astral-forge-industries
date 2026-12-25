@@ -2,22 +2,22 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1017">
   <meta name="description" content="寰宇星鍛重工，為你的裝備搭配附魔，計算維幣報價並匯出鍛造清單。">
   <title>寰宇星鍛重工 · 附魔圖鑑與配方</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=guide-contrast-1">
-  <script defer src="enchantment-stats.js"></script>
-  <script defer src="enchantment-text.js?v=zh-enchants-1"></script>
-  <script defer src="vanilla-enchantments.js"></script>
-  <script defer src="prices.js"></script>
-  <script defer src="trim-data.js"></script>
-  <script defer src="app.js?v=guide-order-flow-1"></script>
-  <script type="module" src="armor-preview.js"></script>
+  <link rel="stylesheet" href="assets/fonts.css" integrity="sha384-fbgRnQcHoM4Ujbi2TTdywhf+fOVeWyvrjYrTaBoL5/NOg3WfTVHEJsa/eNoy4DDu" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css?v=security-1" integrity="sha384-bz0nUspsgQa7LqEUv8Njo4Ze+ux541HYvERZ++t4mUMRdWaAmPCA2RwC6C0+ZCtr" crossorigin="anonymous">
+  <script defer src="enchantment-stats.js" integrity="sha384-I9kvShJyF9lOCYkyhBMpXOieus6LaXDXm1mLidJbITTi5ynPZXWvF/FH57wkX37L" crossorigin="anonymous"></script>
+  <script defer src="enchantment-text.js?v=zh-enchants-1" integrity="sha384-aYRjFSzQC924N2z3rviFP2NYoRE0oflMuZRRFHqpnM8F2Mt1eGvbpIrjbajzgZh/" crossorigin="anonymous"></script>
+  <script defer src="vanilla-enchantments.js" integrity="sha384-qzu35TQUD0zYE6ovkEsehyfTVOA9keVs05g0LiCs021vwPwJn+RLLrUP2w43wt2h" crossorigin="anonymous"></script>
+  <script defer src="prices.js" integrity="sha384-kRh4rIM6Jo7scMULKjH/dRrU81ZlrHuUNlzdgyD2PTNdCYHRpDhls2tTO75N4Uau" crossorigin="anonymous"></script>
+  <script defer src="trim-data.js" integrity="sha384-eEpUFsb5eganYNEu9OXMYZOnqwIUK90cPzFXubrESTs2uE9eQQuRvH4LwZdi9Fh9" crossorigin="anonymous"></script>
+  <script defer src="app.js?v=security-1" integrity="sha384-Fi2vadrPgZFS5hJJEyDWG2CiBvuvMn/UYq4HRxAsn4oOgLjrRF1/jnUYbZkew/W4" crossorigin="anonymous"></script>
+  <script type="module" src="armor-preview.js?v=security-1" integrity="sha384-F/0loZcqn4Ze6HcnI8VpyNoQiw2uSJVDStPSZJQ9UGo8y1bQ5m437HpXSESILhby" crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="site-header">
@@ -78,7 +78,7 @@
           <div class="search-field" id="catalog-search" hidden>
             <span data-icon="search"></span>
             <label for="search" class="sr-only">搜尋附魔</label>
-            <input id="search" type="search" placeholder="搜尋附魔名稱或效果…" autocomplete="off">
+            <input id="search" type="search" placeholder="搜尋附魔名稱或效果…" autocomplete="off" maxlength="120">
           </div>
         </div>
         <div class="catalog-collections" id="collections" role="group" aria-label="附魔來源">
