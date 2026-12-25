@@ -502,10 +502,10 @@ function applyRecipeChange() {
 
 const guideStorageKey = 'astral-forge.guide.v1';
 const guideSteps = [
-  { target: '#equipment-picker', title: '選擇裝備', description: '從上方加入武器、裝備或工具，可一次配置多件。再次點選已加入的種類，就能繼續編輯。' },
-  { target: '.trim-panel', title: '設定紋樣，查看整套盔甲', description: '每個盔甲部位可選不同的紋樣與材質，模板免費。展示區的前、後、左、右按鈕可切換視角；部位勾選框只影響展示。' },
-  { target: '#catalog', title: '挑選附魔', description: '原版與特殊附魔分開顯示，也能搜尋。點一下附魔即可選取或取消；每件裝備最多搭配 5 個特殊附魔。' },
-  { target: '#open-order', title: '檢查清單，匯出 TXT', description: '右上方「裝備清單」可查看所有配置、調整數量、全部展開或收合，並確認小計與總額。下載的 TXT 保留名稱、等級、模板與價格，不含附魔說明。' },
+  { target: '#equipment-picker', title: '選擇要製作的物品', description: '在上方「選擇裝備」點選武器、裝備或工具，即可加入清單。可以選擇多件物品；再次點選已加入的種類，就能繼續編輯。' },
+  { target: '#catalog', title: '點選需要的附魔', description: '先選物品，再到「附魔」切換「原版附魔」或「特殊附魔」，也可用搜尋找名稱。點一下附魔卡片即可加入，再點一下就取消。' },
+  { target: '#catalog', title: '每件物品最多 5 個特殊附魔', description: '特殊附魔上限是每件物品 5 個。選滿後，其他未選的特殊附魔會變灰；取消一個後，就能改選其他特殊附魔。原版附魔不計入這 5 個。' },
+  { target: '#open-order', title: '匯出 TXT，傳到 Discord', description: '按右上方「裝備清單」，確認物品、附魔、數量及總額後，按「下載 TXT」。接著開啟 Discord，將 TXT 檔上傳到「寰宇星鍛重工」頻道送出。' },
 ];
 let guideStep = 0;
 let guidePreviousFocus;
