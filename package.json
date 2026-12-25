@@ -7,8 +7,10 @@
   "scripts": {
     "start": "node server.js",
     "build": "node scripts/build-site.mjs",
-    "test:security": "node --test scripts/security.test.mjs",
+    "test:security": "node --test scripts/security.test.mjs scripts/order-verifier.test.mjs",
+    "test:orders": "node --test scripts/order-verifier.test.mjs",
     "test:browser-security": "node scripts/browser-security-test.mjs",
+    "test:browser-orders": "node scripts/browser-order-test.mjs",
     "audit:dependencies": "node scripts/audit-dependencies.mjs"
   },
   "dependencies": { "three": "0.188.0" }

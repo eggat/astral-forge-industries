@@ -824,7 +824,12 @@ function recipeText() {
 function downloadRecipe() {
   if (!order.items.length || orderCosts().total === null || $('order-items').querySelector('input:invalid') ||
       order.items.some((item) => specialCount(item) > specialEnchantmentLimit)) return;
-  const file = new Blob(['\uFEFF', recipeText()], { type: 'text/plain;charset=utf-8' });
+  const text = recipeText();
+  if (typeof ForgeOrderVerifier === 'undefined' || !ForgeOrderVerifier.verify(text).ok) {
+    notify('清單未通過驗價，請重新確認配置或重新整理後再試。');
+    return;
+  }
+  const file = new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   link.href = url;

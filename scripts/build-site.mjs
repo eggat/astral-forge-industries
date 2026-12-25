@@ -42,19 +42,21 @@ async function checkOutput(directory = output) {
 }
 await checkOutput();
 
-let html = await readFile(resolve(root, 'index.html'), 'utf8');
-const policyMeta = '<meta http-equiv="Content-Security-Policy" content="' + config.contentSecurityPolicy + '">';
-if (/<meta http-equiv="Content-Security-Policy"[^>]*>/.test(html)) html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, policyMeta);
-else html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + policyMeta + '\n  <meta name="referrer" content="no-referrer">');
-const resources = [...html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)="([^"?#]+)(?:[^"]*)"[^>]*>/g)];
-for (const [tag, type, file] of resources) {
-  if (type === 'link' && !tag.includes('rel="stylesheet"')) continue;
-  if (!allowed.has(file)) throw new Error('Unexpected executable resource: ' + file);
-  const integrity = 'sha384-' + digest(await readFile(resolve(root, file)), 'sha384');
-  const clean = tag.replace(/\s+(?:integrity|crossorigin)="[^"]*"/g, '');
-  html = html.replace(tag, clean.slice(0, -1) + ' integrity="' + integrity + '" crossorigin="anonymous">');
+for (const page of config.publicFiles.filter((file) => file.endsWith('.html'))) {
+  let html = await readFile(resolve(root, page), 'utf8');
+  const policyMeta = '<meta http-equiv="Content-Security-Policy" content="' + config.contentSecurityPolicy + '">';
+  if (/<meta http-equiv="Content-Security-Policy"[^>]*>/.test(html)) html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, policyMeta);
+  else html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + policyMeta + '\n  <meta name="referrer" content="no-referrer">');
+  const resources = [...html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)="([^"?#]+)(?:[^"]*)"[^>]*>/g)];
+  for (const [tag, type, file] of resources) {
+    if (type === 'link' && !tag.includes('rel="stylesheet"')) continue;
+    if (!allowed.has(file)) throw new Error('Unexpected executable resource: ' + file);
+    const integrity = 'sha384-' + digest(await readFile(resolve(root, file)), 'sha384');
+    const clean = tag.replace(/\s+(?:integrity|crossorigin)="[^"]*"/g, '');
+    html = html.replace(tag, clean.slice(0, -1) + ' integrity="' + integrity + '" crossorigin="anonymous">');
+  }
+  await writeFile(resolve(root, page), html);
 }
-await writeFile(resolve(root, 'index.html'), html);
 await mkdir(output, { recursive: true });
 if ((await lstat(output)).isSymbolicLink() || (await realpath(output)) !== output) throw new Error('Invalid publication directory');
 for (const file of allowed) {

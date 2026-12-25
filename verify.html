@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <title>收單驗價 · 寰宇星鍛重工</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css" integrity="sha384-fbgRnQcHoM4Ujbi2TTdywhf+fOVeWyvrjYrTaBoL5/NOg3WfTVHEJsa/eNoy4DDu" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css?v=security-1" integrity="sha384-bz0nUspsgQa7LqEUv8Njo4Ze+ux541HYvERZ++t4mUMRdWaAmPCA2RwC6C0+ZCtr" crossorigin="anonymous">
+  <link rel="stylesheet" href="verify.css?v=order-check-1" integrity="sha384-SqwCZFsdKf1wZt5fMLPB0HbQ+JTgZAkvJ5c0bLdheZezCrd0igmkpZ4Gh9PvvmdU" crossorigin="anonymous">
+  <script defer src="enchantment-stats.js" integrity="sha384-I9kvShJyF9lOCYkyhBMpXOieus6LaXDXm1mLidJbITTi5ynPZXWvF/FH57wkX37L" crossorigin="anonymous"></script>
+  <script defer src="enchantment-text.js?v=zh-enchants-1" integrity="sha384-aYRjFSzQC924N2z3rviFP2NYoRE0oflMuZRRFHqpnM8F2Mt1eGvbpIrjbajzgZh/" crossorigin="anonymous"></script>
+  <script defer src="vanilla-enchantments.js" integrity="sha384-qzu35TQUD0zYE6ovkEsehyfTVOA9keVs05g0LiCs021vwPwJn+RLLrUP2w43wt2h" crossorigin="anonymous"></script>
+  <script defer src="prices.js" integrity="sha384-kRh4rIM6Jo7scMULKjH/dRrU81ZlrHuUNlzdgyD2PTNdCYHRpDhls2tTO75N4Uau" crossorigin="anonymous"></script>
+  <script defer src="trim-data.js" integrity="sha384-eEpUFsb5eganYNEu9OXMYZOnqwIUK90cPzFXubrESTs2uE9eQQuRvH4LwZdi9Fh9" crossorigin="anonymous"></script>
+  <script defer src="order-verifier.js?v=order-check-1" integrity="sha384-TuNLrM1CvsNgKHQ8fnaJ1C6EzJwKCJbe3Q//2oM7QvNAxiaTrOZjALqzgyWa2LUc" crossorigin="anonymous"></script>
+  <script defer src="verify.js?v=order-check-1" integrity="sha384-3yzi8YQHOPfsMjzQl+J3KijS5KgthT4OEjbBi0V+5zfHZAT7InMwwPCFUvtyzL6P" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="./" aria-label="返回寰宇星鍛重工配置頁"><img src="assets/mark.svg" alt="" width="39" height="39"><span class="brand-name">寰宇星鍛重工<small>ASTRAL FORGE INDUSTRIES</small></span></a>
+    <a class="recipe-link" href="./">返回配置</a>
+  </div></header>
+  <main class="verify-workspace">
+    <section class="verify-panel verify-input-panel" aria-labelledby="verify-title">
+      <h1 id="verify-title">收單驗價</h1>
+      <p class="verify-intro">讀取 Discord 收到的 TXT，依官方現行價目表重新核算每個單價、小計與總額。</p>
+      <form id="verify-form">
+        <label class="verify-label" for="order-file">選擇訂單 TXT</label>
+        <input id="order-file" type="file" accept=".txt,text/plain">
+        <p class="verify-help" id="verify-file-name">檔案只在目前瀏覽器讀取，不會上傳。</p>
+        <label class="verify-label" for="order-text">或貼上完整 TXT 內容</label>
+        <textarea id="order-text" rows="10" maxlength="524288" spellcheck="false" placeholder="從清單名稱到最後的總額，完整貼上。"></textarea>
+        <button type="submit" class="button button-primary verify-submit">重新核算</button>
+      </form>
+      <p class="verify-help">請從官方網站開啟本工具，以這裡算出的金額與物品內容收單；不要採信客戶提供的驗價截圖或「已驗證」字樣。</p>
+    </section>
+    <section class="verify-output" aria-label="核價結果">
+      <p class="verify-feedback" id="verify-feedback" role="status">尚未讀取訂單。</p>
+      <div class="verify-panel" id="verify-result" hidden>
+        <h2 id="verify-result-title" tabindex="-1"></h2><p class="verify-result-note" id="verify-result-note"></p>
+        <dl class="verify-totals">
+          <div><dt>原檔總額</dt><dd id="verify-claimed-total"></dd></div>
+          <div><dt>官方重新核算總額</dt><dd id="verify-total"></dd></div>
+          <div><dt>裝備費</dt><dd id="verify-equipment"></dd></div>
+          <div><dt>附魔費</dt><dd id="verify-enchantments"></dd></div>
+          <div><dt>模板加工費</dt><dd id="verify-trims"></dd></div>
+        </dl>
+        <section class="verify-differences" id="verify-differences" hidden><h3>與官方計價不同的欄位</h3><ul id="verify-difference-list"></ul></section>
+        <button type="button" class="button button-primary" id="download-verified" disabled>下載重新核價的 TXT</button>
+      </div>
+      <div id="verified-items" class="verified-items"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>核價只確認目前品項與金額是否符合現行價目表，不代表付款完成。</p><a href="./">返回裝備配置</a></div></footer>
+</body>
+</html>

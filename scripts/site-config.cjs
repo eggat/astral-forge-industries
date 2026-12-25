@@ -15,6 +15,7 @@ module.exports = Object.freeze({
     'index.html', 'styles.css', 'app.js', 'armor-preview.js',
     'enchantment-stats.js', 'enchantment-text.js', 'vanilla-enchantments.js',
     'prices.js', 'trim-data.js',
+    'verify.html', 'verify.css', 'verify.js', 'order-verifier.js',
   ]),
   publicAssets: Object.freeze(require('./public-assets.json')),
 });

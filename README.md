@@ -13,6 +13,7 @@ Minecraft 裝備、附魔與盔甲紋樣配置工具。
 - 捲動配置內容時，桌機將展示區停駐在左側，手機則在頂部保留整套預覽與四向按鈕；橫向螢幕會縮短預覽以保留操作空間。
 - 以維幣計價，包含數量、小計、分類合計與總額；下載的 TXT 保留附魔名稱、等級與價格，不包含效果說明。
 - 配置保存在目前瀏覽器，不需要登入。
+- 店員收到 Discord 的 TXT 後，請從頁尾「收單驗價」或 [官方收單驗價頁](https://eggat.github.io/astral-forge-industries/verify.html) 讀檔，或貼上完整內容。工具會依官方現行價目表重新核算所有單價、小計與總額，拒絕無效配置，列出不同金額；可下載重新核價的清單，舊版 TXT 格式也可讀取。檔案只在目前瀏覽器處理，不會上傳。
 - 首次進站的四步引導依序介紹選擇物品、點選附魔、每件最多 5 個特殊附魔，以及下載 TXT 後自行上傳至 Discord「寰宇星鍛重工」頻道。可自由前進、返回、跳過或按 Esc 關閉，不必先操作裝備；完成或跳過後不再自動顯示，可從頁尾「使用引導」重新開啟，引導不會修改配置。
 
 ## 本機執行
@@ -34,7 +35,7 @@ GitHub Pages 使用 `main` 分支的 `/docs` 發布。`docs/` 由白名單產生
 
 ```sh
 node scripts/build-site.mjs
-node --test scripts/security.test.mjs
+node --test scripts/security.test.mjs scripts/order-verifier.test.mjs
 node scripts/audit-dependencies.mjs
 ```
 
@@ -45,6 +46,14 @@ node scripts/audit-dependencies.mjs
 本機伺服器預設只綁定 `127.0.0.1`，並限制 Host、Origin、讀取方法、路徑及檔案類型。若明確需要區網服務，可設定 `HOST`，並以 `ALLOWED_HOSTS` 的逗號分隔清單指定允許的主機名稱。
 
 安全檢查範圍、驗證結果及部署限制見 [SECURITY.md](SECURITY.md)。
+
+收單必須以官方驗價工具重新算出的金額及完整品項為準。TXT、截圖和「已驗證」文字本身不是可信憑證；本工具不會自動攔截 Discord 附件，也不會自動傳送訊息。
+
+使用隔離瀏覽器的驗價整合測試：
+
+```sh
+node scripts/browser-order-test.mjs http://127.0.0.1:4175/
+```
 
 價目表位於 `prices.js`。所有盔甲紋樣模板免費，可使用 10 種紋樣材質（不提供樹脂）；選用模板不會增加總額，也不會阻擋 TXT 匯出。
 

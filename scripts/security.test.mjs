@@ -141,12 +141,14 @@ test('deployment contains only explicitly permitted files with identical canonic
   }
   await inspect(resolve(root, 'docs'));
   for (const file of allowed) assert.deepEqual(await readFile(resolve(root, 'docs', file)), await readFile(resolve(root, file)), file);
-  const html = await readFile(resolve(root, 'docs/index.html'), 'utf8');
-  assert.ok(html.includes(config.contentSecurityPolicy));
-  assert.ok(!html.includes('fonts.googleapis.com')); assert.ok(!html.includes('fonts.gstatic.com'));
-  for (const [tag, file] of [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"?#]+)[^"]*"[^>]*>/g)].map((match) => [match[0], match[1]])) {
-    if (!tag.includes('<script') && !tag.includes('rel="stylesheet"')) continue;
-    const expected = 'sha384-' + createHash('sha384').update(await readFile(resolve(root, file))).digest('base64');
-    assert.ok(tag.includes('integrity="' + expected + '"'), file);
+  for (const page of config.publicFiles.filter((file) => file.endsWith('.html'))) {
+    const html = await readFile(resolve(root, 'docs', page), 'utf8');
+    assert.ok(html.includes(config.contentSecurityPolicy));
+    assert.ok(!html.includes('fonts.googleapis.com')); assert.ok(!html.includes('fonts.gstatic.com'));
+    for (const [tag, file] of [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"?#]+)[^"]*"[^>]*>/g)].map((match) => [match[0], match[1]])) {
+      if (!tag.includes('<script') && !tag.includes('rel="stylesheet"')) continue;
+      const expected = 'sha384-' + createHash('sha384').update(await readFile(resolve(root, file))).digest('base64');
+      assert.ok(tag.includes('integrity="' + expected + '"'), file);
+    }
   }
 });

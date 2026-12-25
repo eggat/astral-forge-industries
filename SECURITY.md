@@ -14,6 +14,7 @@
 | 草稿驗證 | 僅接受已知裝備、材質、紋樣與附魔；識別碼限制字元並去除重複。數量限正整數及安全整數範圍，衝突與不適用的附魔不載入。 | 畸形 JSON、陣列、繼承屬性名稱、惡意識別碼、無效數量與衝突附魔測試。 |
 | 資源耗盡 | 草稿解析前限制為 512 Ki 個 UTF-16 字元，每張清單最多 100 種配置，每件附魔輸入檢查量有上限；搜尋最多 120 字。相同配置可使用數量欄位。 | 超大草稿及 1,000 筆配置測試；正常配置與報價回歸檢查。 |
 | TXT 文字混淆 | 從草稿讀入的清單名稱會移除換行、控制字元及雙向文字控制字元，避免在標題內插入假的總額行。 | 控制字元與換行單元測試。 |
+| TXT 改價收單 | 新增官方 `verify.html` 收單工具，從 TXT 的可見品項、名稱、等級與數量重建訂單，依獨立載入的正式價目表逐行比對每個金額。無隱藏 payload、客戶提供的總額或檢查碼可作為驗價依據。配置頁下載前也必須通過相同驗價。 | 改低任一金額、同時改低全部價格、數量不一致、超過五項、重複／衝突／不適用附魔、假驗證字樣與額外內容都無法通過。 |
 | 預覽資料 | 預覽事件只接受最多四個不重複的已知盔甲部位與既定材質路徑。 | 路徑字串、超量部位與空事件無法觸發材質請求或改動預覽。 |
 | 本機伺服器 | 預設僅監聽 loopback。檔案使用明確白名單，拒絕陌生 Host、跨站 Origin、跨站資源請求、寫入方法、非空請求內容、畸形路徑、符號連結與目錄連結，並設定請求／標頭限制。 | 以本機 HTTP 測試確認狀態碼與回應內容；不對第三方網站進行測試。 |
 | 安全標頭 | 本機回應設定 nosniff、no-referrer、DENY、frame-ancestors、CORP、COOP 與 Permissions-Policy。正式站透過 HTML 提供 CSP 與 no-referrer。 | HTTP 標頭檢查與正式頁面瀏覽器驗證。 |
@@ -24,24 +25,27 @@
 
 ```sh
 node scripts/build-site.mjs
-node --test scripts/security.test.mjs
+node --test scripts/security.test.mjs scripts/order-verifier.test.mjs
 node scripts/audit-dependencies.mjs
 ```
 
 - 17 項持續性安全測試：草稿輸入、檔案存取、路徑、Host、Origin、方法、連結、標頭、公開檔案與 SRI。
 - 14 項真實瀏覽器安全檢查：CSP 實際阻擋、文字編碼、外部請求、材質路徑、完整預覽與實際 TXT 下載。
 - 71 項既有功能回歸：清單彈窗、每件裝備的完整內容、編輯所屬物品、隱藏部位、價格、草稿、下載，以及 280～1440px、手機橫向版型。
+- 新增 16 項驗價測試，包含與實際配置頁格式的交叉比對、全部販售附魔與等級、裝備材質及全部 180 種紋樣／紋樣材質組合。
+- 新增 18 項收單瀏覽器檢查，實際下載／讀取 TXT、辨識改價、重新下載正確價目、清除過期驗價狀態、避免非同步讀檔覆蓋、阻擋不支援檔案及惡意文字，並檢查手機與電腦版型。
 
 瀏覽器測試使用專用、僅監聽 loopback 的 Edge／Chrome CDP 實例（預設 9339，`TEST_CDP_PORT` 可覆寫），自行建立隔離的暫存瀏覽環境，不修改一般使用者的瀏覽器資料：
 
 ```sh
 node scripts/browser-security-test.mjs http://127.0.0.1:4174/
 node scripts/browser-security-test.mjs https://eggat.github.io/astral-forge-industries/
+node scripts/browser-order-test.mjs https://eggat.github.io/astral-forge-industries/
 ```
 
 ## 仍需注意的架構限制
 
-1. **TXT 與報價皆可由使用者修改。** 網站沒有可信任後端，也沒有收款驗證。商家收到檔案後必須核對品項、附魔適用性、五項限制、數量及價目表，不可僅信任檔案中的總額。若未來需要自動採信報價，需由受控的伺服器重新驗算。
+1. **收單必須使用官方驗價頁。** TXT 仍可編輯，但 `verify.html` 不信任檔案中的價格，會重新計算並顯示完整品項。金額不符時應拒絕原檔，依重新核算結果確認後再收單；若檔案改成另一份合法的較便宜配置，工具會清楚列出該份實際品項，不會把它認作原本的昂貴配置。驗價表示「目前內容符合現行價目表」，不表示「從未編輯」或「已付款」。本專案未部署 Discord 機器人，因此不會自動檢查頻道附件；店員需自行從官方網站開啟工具讀檔，不可採信客戶截圖、檔名、連結或「已驗證」標記。
 2. **GitHub Pages 不執行本機 `server.js`。** 目前正式站強制 HTTPS，平台回應包含 HSTS。CSP 的 `frame-ancestors` 無法透過 HTML meta 生效；X-Frame-Options、nosniff、Permissions-Policy 等自訂回應標頭也不能靠放置 `_headers` 檔在此部署上取得。完整的回應標頭與可靠的防嵌入保護需要可設定標頭的主機或反向代理；本次沒有假裝已在 Pages 啟用這些標頭。[MDN：frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors)
 3. **瀏覽器本機與維護者權限仍是信任邊界。** 草稿不含登入憑證，僅保存在目前瀏覽器；有本機或同源腳本權限的人可以改寫它。程式與校驗資料都在同一公開儲存庫，SRI 可檢查檔案是否符合 HTML，但不能抵抗同時控制 HTML、程式與儲存庫的攻擊者。
 
